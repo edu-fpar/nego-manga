@@ -6,5 +6,6 @@ Outil web pour **s'entraîner à la négociation** (étudiants de Master / écol
 - Enseignants : [GUIDE-ENSEIGNANT.md](GUIDE-ENSEIGNANT.md), page `teacher.html`, format dans [docs/FORMAT.md](docs/FORMAT.md).
 - Vérifier un contenu : `node tools/check-content.js content/fr.json content/en.json`.
 - Cahier des charges : [SPECS.md](SPECS.md) (skill *teaching-artefact-specs*, niveau 3).
+- **v2 (prototype)** : [v2/](v2/README.md), jeu « Nego Duel » à profil caché, façon Mastermind.
 
 Auteur : François Parlant.

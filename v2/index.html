@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nego Duel</title>
+  <script>
+    (function () { var t = localStorage.getItem('duel.theme'); if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();
+  </script>
+  <link rel="stylesheet" href="css/duel.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="brand" href="#/"><span class="logo">🎲</span> Nego Duel</a>
+    <div class="hud" id="hud"></div>
+    <nav class="tools">
+      <button type="button" class="ib" id="btnNew" title="Nouvelle partie"></button>
+      <button type="button" class="ib" id="btnSame" title="Rejouer ce profil"></button>
+      <button type="button" class="ib" id="btnLegend" title="Légende"></button>
+      <button type="button" class="ib" id="btnTheme" title="Jour / nuit"></button>
+      <a class="ib" href="../index.html" id="btnV1" title="Version 1"></a>
+    </nav>
+  </header>
+  <main id="app"></main>
+  <div class="overlay" id="overlay" hidden></div>
+  <script src="js/icons.js"></script>
+  <script src="js/duel-engine.js"></script>
+  <script src="js/duel.js"></script>
+</body>
+</html>
