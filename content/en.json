@@ -1,0 +1,477 @@
+{
+  "format": "nego-trainer/1",
+  "lang": "en",
+  "title": "Negotiation practice — examples",
+  "author": "François Parlant",
+  "gauges": [
+    { "id": "relation", "label": "Relationship", "start": 50 },
+    { "id": "cadre", "label": "Frame", "start": 40 },
+    { "id": "levier", "label": "Leverage", "start": 45 },
+    { "id": "interne", "label": "Internal alignment", "start": 50 }
+  ],
+  "categories": [
+    { "id": "A", "label": "Strategic preparation", "rule": "Before you go in: an anchor (ambitious goal), a realistic target, and a walk-away point beyond which you leave. The walk-away point comes from your mandate and your best alternative (BATNA): keep the stricter of the two." },
+    { "id": "B", "label": "Internal alignment", "rule": "Your mandate comes from inside: management, finance, production… Never commit beyond it. If the other side asks for something that affects a department, check with that department before saying yes." },
+    { "id": "C", "label": "Framing", "rule": "Check who decides and whether the people across the table speak with one voice. If the person in front of you cannot sign off, get them to say so at the start, or ask for the decision-maker to be present." },
+    { "id": "D", "label": "Relationship and reading the other side", "rule": "Listen before you propose. Open questions reveal the interests behind positions. Adapt to temperament: defuse an angry person, use facts with an impassive one, rephrase with an evasive one, slow down with an introvert." },
+    { "id": "E", "label": "Conducting the negotiation", "rule": "Every concession is conditional: \"if you…, then I…\". Never give a free concession. Enlarge the pie with other tradeables: deadlines, volume, warranties, payment terms." },
+    { "id": "F", "label": "Managing tension and tactics", "rule": "Do not answer in the heat of emotion. Silence and pauses are tools. Name a pressure tactic calmly, and know how to say no without closing the door." },
+    { "id": "G", "label": "Closing and follow-up", "rule": "Sum up point by point and put it in writing: price, terms, dates, who does what. An unwritten agreement soon becomes a disagreement." },
+    { "id": "H", "label": "Building leverage", "rule": "Your power comes from your alternatives, information, time and legitimacy. Let it be known without threatening: an alternative mentioned is a signal, a threat is a risk." },
+    { "id": "I", "label": "Gaining the initial advantage", "rule": "The first offer anchors the whole discussion. Open ambitiously but justifiably, far from your walk-away point, and leave the other side an honourable way out." }
+  ],
+  "sequence": [
+    { "stage": 1, "label": "Internal alignment and mandate", "categories": ["B"], "prep": "mandate" },
+    { "stage": 2, "label": "Leverage: both sides' alternatives", "categories": ["H"], "prep": "batna" },
+    { "stage": 3, "label": "Goals and walk-away point", "categories": ["A"], "prep": "objectives" },
+    { "stage": 4, "label": "Framing: who decides?", "categories": ["C"] },
+    { "stage": 5, "label": "Reading temperament and interests", "categories": ["D"] },
+    { "stage": 6, "label": "Anchoring", "categories": ["I"] },
+    { "stage": 7, "label": "Conditional concessions", "categories": ["E"] },
+    { "stage": 8, "label": "Managing tension", "categories": ["F"] },
+    { "stage": 9, "label": "Summing up and putting it in writing", "categories": ["G"] }
+  ],
+  "errors": {
+    "free-concession": { "title": "Concession with nothing in return", "message": "You moved towards the other side without asking for anything: they learn that waiting is enough to make you move.", "tryNext": "Say \"if you…, then I…\": choose something in return before you make the offer.", "reply": "Thanks! Could you make one more small effort?" },
+    "reveal-walkaway": { "title": "Revealing your walk-away point", "message": "You gave away your limit: the other side will naturally settle right there.", "tryNext": "Keep your walk-away point to yourself; talk about your goal, or ask a question." },
+    "anchor-too-close": { "title": "Opening too close to your walk-away point", "message": "Your first position is almost at your limit: you have no room left to concede.", "tryNext": "Open further away, at an ambitious level you can justify.", "reply": "(A smile across the table) Oh, so we almost agree already!" },
+    "no-decider": { "title": "Negotiating with someone who does not decide", "message": "Anything you obtain can be undone by the person who really decides.", "tryNext": "Check at the very start who can approve the agreement." },
+    "emotional": { "title": "Answering in the heat of emotion", "message": "You rose to the provocation: the discussion is now about people, no longer about the problem.", "tryNext": "Leave a silence, then come back to facts or interests." },
+    "positions": { "title": "Sticking to your position", "message": "You repeat your position without looking for what matters to the other side: the discussion stalls.", "tryNext": "Ask about their interests, or offer a trade on another point.", "reply": "You don't move and you still ask for more? We're going round in circles." },
+    "beyond-mandate": { "title": "Beyond your mandate", "message": "You commit beyond what your organisation allows you, or beyond the walk-away point you derived from it.", "tryNext": "Stay within the authorised zone; if the other side asks for more, check internally before answering.", "reply": "(The next day, back at the office) Who allowed you to go that far?" },
+    "crush": { "title": "Crushing the other side", "message": "You leave no honourable way out: the other side would rather lose than give in, and the relationship is damaged.", "tryNext": "Show your strength without threatening, and offer a way out that lets the other side save face." },
+    "no-summary": { "title": "Closing without a summary", "message": "Nothing is written down: everyone will leave with their own version of the deal.", "tryNext": "Sum up point by point and offer a written confirmation." }
+  },
+  "celebrations": [
+    "Well played! You put into practice: {{concepts}}.",
+    "Negotiation done. What you can now do: {{concepts}}.",
+    "Deal reached, and not by chance: {{concepts}}.",
+    "Good session. You practised: {{concepts}}."
+  ],
+  "characters": [
+    { "id": "amina", "name": "Amina Diallo", "avatar": "👩🏾‍💼", "desc": "34, buyer in industry" },
+    { "id": "lucas", "name": "Lucas Martin", "avatar": "👨🏻", "desc": "26, recent graduate" },
+    { "id": "mei", "name": "Mei Chen", "avatar": "👩🏻‍💼", "desc": "45, sales director" },
+    { "id": "karim", "name": "Karim Benali", "avatar": "🧔🏽", "desc": "52, hard of hearing, lip-reads" },
+    { "id": "jeanne", "name": "Jeanne Morel", "avatar": "👩🏼‍🦽", "desc": "61, uses a wheelchair" },
+    { "id": "sacha", "name": "Sacha Petit", "avatar": "🧑🏼", "desc": "23, work-study student" },
+    { "id": "rahul", "name": "Rahul Sharma", "avatar": "👨🏾‍💼", "desc": "38, engineer" },
+    { "id": "ines", "name": "Inès Rodrigues", "avatar": "👩🏽‍🦯", "desc": "29, visually impaired, uses a white cane" },
+    { "id": "paul", "name": "Paul Nguyen", "avatar": "👴🏻", "desc": "67, retired consultant" },
+    { "id": "fatou", "name": "Fatou Ndiaye", "avatar": "👩🏿", "desc": "41, business owner" },
+    { "id": "tomas", "name": "Tomás Silva", "avatar": "🧑🏽‍🦱", "desc": "31, freelancer" },
+    { "id": "noor", "name": "Noor Haddad", "avatar": "🧕🏽", "desc": "36, lawyer" }
+  ],
+  "scenarios": [
+    {
+      "id": "occasion",
+      "title": "First steps: a second-hand purchase",
+      "summary": "One minute to discover the anchor, the walk-away point and the conditional concession.",
+      "difficulty": 1,
+      "prep": ["anchor", "walkaway"],
+      "prepHint": "Your walk-away point cannot exceed €520; place your anchor at least €60 lower.",
+      "prepFeedback": "With an anchor far from your walk-away point, you keep room to negotiate.",
+      "roles": {
+        "me": { "label": "You, the buyer" },
+        "them": [ { "key": "them", "label": "The seller", "temperament": "Friendly" } ]
+      },
+      "themes": [
+        { "id": "velo", "label": "A bike", "vars": { "item": "the road bike", "extra": "the saddlebag and the lock", "check": "a brake adjustment" } },
+        { "id": "photo", "label": "A camera", "vars": { "item": "the camera", "extra": "the second lens", "check": "a test of every function in front of you" } },
+        { "id": "console", "label": "A games console", "vars": { "item": "the console", "extra": "the second controller", "check": "a test game" } }
+      ],
+      "issue": { "label": "Price", "unit": "€", "min": 200, "max": 800, "step": 10, "side": "buy" },
+      "mandate": { "limit": 520, "from": "your savings budget", "stakeholders": [] },
+      "batna": {
+        "me": { "label": "the same model new, on sale", "value": 560 },
+        "them": { "label": "another interested person, not certain", "value": 400 }
+      },
+      "counterpart": {
+        "speaker": "them",
+        "opening": 650,
+        "reservation": 420,
+        "concessionRate": 0.4,
+        "counterText": "Hmm… I can go down to {{value}} {{unit}}.",
+        "firmText": "{{value}} {{unit}} is really my last price.",
+        "acceptText": "OK, deal at {{deal}} {{unit}}!",
+        "refuseText": "Oh no, at that price I'd rather wait for the other buyer."
+      },
+      "trades": [
+        { "id": "extra", "label": "{{extra}} included", "effects": { "relation": 5 } },
+        { "id": "check", "label": "{{check}} before I pay", "effects": { "relation": 5 } }
+      ],
+      "intro": [
+        { "who": "narrator", "text": "You spotted {{item}} on a classified ads site, at €650. Your budget: €520 at most." },
+        { "who": "them", "text": "Hello! Yes, {{item}} is still available, you can come and see it." }
+      ],
+      "steps": [
+        {
+          "id": "t1", "type": "offer", "stage": 6, "category": "I", "anchor": true,
+          "say": [ { "who": "them", "text": "So, do you like it? I'm letting it go for {{value}} {{unit}}." } ],
+          "prompt": "Make your first offer: move the \"Your offer\" marker on the scale, then propose.",
+          "concept": "Anchoring",
+          "feedback": "An ambitious but credible first offer pulls the whole discussion your way.",
+          "effects": { "levier": 10 },
+          "hint": "Open well below your walk-away point, for example around €300 to €350.",
+          "next": "t2"
+        },
+        {
+          "id": "t2", "type": "offer", "stage": 7, "category": "E", "concession": true, "final": true,
+          "prompt": "Make a new offer, and ask for something in return.",
+          "concept": "Conditional concession (\"if… then…\")",
+          "feedback": "Every step towards the other side is paid for with something in return.",
+          "effects": { "relation": 5 },
+          "hint": "Go up a little, without passing your walk-away point, and pick something in return from the list.",
+          "next": "t3"
+        },
+        {
+          "id": "t3", "stage": 9, "category": "G",
+          "say": [ { "who": "them", "text": "Fine by me! When will you come?" } ],
+          "prompt": "How do you close?",
+          "options": [
+            { "text": "Tonight. To sum up: {{item}} for €{{deal}}, with what we agreed. I'll text it to you so we're on the same page.", "quality": "best", "concept": "Summing up and putting the deal in writing", "feedback": "A deal summed up in writing avoids misunderstandings at handover.", "reply": "Perfect, I'll confirm by text!", "effects": { "relation": 5 }, "next": "end" },
+            { "text": "Great, see you tonight!", "quality": "trap", "error": "no-summary", "reply": "(That evening) Oh, the extra you asked for? I hadn't understood that…" },
+            { "text": "Tonight. I'll send you the pick-up address.", "quality": "ok", "feedback": "Friendly, but nothing says what the price includes.", "next": "end" }
+          ]
+        },
+        { "id": "end", "type": "end", "say": [ { "who": "them", "text": "See you tonight!" } ] }
+      ],
+      "solution": {
+        "anchor": 320,
+        "walkaway": 520,
+        "offers": { "t1": { "value": 320 }, "t2": { "value": 430, "trade": "extra" } },
+        "notes": { "6": "Opening at €320 leaves €200 of room before the walk-away point." }
+      }
+    },
+    {
+      "id": "fournisseur",
+      "title": "The supplier in a hurry",
+      "summary": "You buy for your company from a hot-tempered salesperson who may not have the final say.",
+      "difficulty": 2,
+      "prepHint": "The walk-away point comes from the mandate (€210) and your alternative (€205): keep the stricter. Open well below.",
+      "prepFeedback": "Anchor, target and walk-away point are set: you know where to start and how far to go.",
+      "roles": {
+        "me": { "label": "You, purchasing manager" },
+        "them": [
+          { "key": "them", "label": "The supplier's salesperson", "temperament": "Hot-tempered" },
+          { "key": "them2", "label": "The supplier's sales director", "temperament": "Composed" }
+        ]
+      },
+      "themes": [
+        { "id": "batteries", "label": "Bike batteries", "vars": { "item": "batteries for e-bikes", "qty": "2,000 batteries", "company": "a small firm that assembles e-bikes" } },
+        { "id": "lampes", "label": "LED lighting", "vars": { "item": "LED floodlights for gyms", "qty": "2,000 floodlights", "company": "a company that fits out gyms" } },
+        { "id": "fauteuils", "label": "Office chairs", "vars": { "item": "ergonomic office chairs", "qty": "2,000 chairs", "company": "an office fit-out company" } }
+      ],
+      "issue": { "label": "Unit price", "unit": "€", "min": 150, "max": 260, "step": 1, "side": "buy" },
+      "mandate": {
+        "limit": 210,
+        "from": "the finance department",
+        "stakeholders": [
+          { "who": "Production", "need": "a first delivery before 15 March" },
+          { "who": "Accounting", "need": "payment at 60 days, for cash flow" },
+          { "who": "Management", "need": "a reliable supplier over several years" }
+        ]
+      },
+      "batna": {
+        "me": { "label": "a supplier abroad, with a 12-week lead time", "value": 205 },
+        "them": { "label": "selling the stock to a distributor at a steep discount", "value": 185 }
+      },
+      "counterpart": {
+        "speaker": "them",
+        "opening": 245,
+        "reservation": 188,
+        "concessionRate": 0.35,
+        "reciprocity": 1.5,
+        "counterText": "Right. {{value}} {{unit}}, and that's already a huge effort.",
+        "firmText": "{{value}} {{unit}}. I won't move again.",
+        "acceptText": "Well… {{deal}} {{unit}} it is.",
+        "refuseText": "No. At that price I lose money. Make a real effort."
+      },
+      "trades": [
+        { "id": "march", "label": "a first partial delivery before 15 March", "effects": { "interne": 10 } },
+        { "id": "pay60", "label": "payment at 60 days", "effects": { "interne": 10 } },
+        { "id": "warranty", "label": "a 3-year extended warranty", "effects": { "interne": 5 } }
+      ],
+      "onAgreement": "f8",
+      "intro": [
+        { "who": "narrator", "text": "You work for {{company}}. You need to buy {{qty}}." },
+        { "who": "narrator", "text": "Video meeting. {{them}} represents the supplier. {{them2}}, who heads the sales department, is not in the meeting." },
+        { "who": "them", "text": "I warn you, I only have twenty minutes, and my prices have already been approved." }
+      ],
+      "steps": [
+        {
+          "id": "f1", "stage": 4, "category": "C",
+          "prompt": "How do you open the meeting?",
+          "allowed": ["Set the frame", "Ask who approves"],
+          "forbidden": ["Announce your budget"],
+          "hint": "Before talking price, ask who will be able to approve the deal.",
+          "options": [
+            { "text": "Before we start: if we reach an agreement today, can you approve it, or will we need {{them2}}'s go-ahead?", "quality": "best", "concept": "Checking the other side's mandate", "feedback": "You now know how far the person in front of you can commit, and when the decision-maker must be brought in.", "reply": "I can commit up to a point. Beyond that, I call {{them2}}.", "effects": { "cadre": 20 }, "next": "f2" },
+            { "text": "Fine, let's go straight to the price.", "quality": "trap", "error": "no-decider", "reply": "(An hour later) Well, I have to get all this approved by {{them2}}. I'll get back to you next week." },
+            { "text": "Twenty minutes is short. Can we set the agenda: price, lead times, payment?", "quality": "ok", "concept": "Setting an agenda", "feedback": "Setting the agenda frames the discussion, but you still don't know who decides.", "reply": "If you like. Let's go.", "effects": { "cadre": 10 }, "next": "f2" }
+          ]
+        },
+        {
+          "id": "f2", "stage": 5, "category": "D",
+          "say": [ { "who": "them", "text": "Your competitors pay €245 without arguing. We're not going to spend all day on this!" } ],
+          "prompt": "{{them}} is already getting annoyed. What do you say?",
+          "allowed": ["Defuse", "Ask about interests"],
+          "forbidden": ["Reveal your limit"],
+          "hint": "With a hot-tempered person: acknowledge the constraint, then ask an open question.",
+          "options": [
+            { "text": "If you're going to take that tone, we can stop right now.", "quality": "trap", "error": "emotional", "reply": "Fine, let's stop. I have no time to waste." },
+            { "text": "I understand your time is short. What matters most to you in this contract: volume, regular orders, payment terms?", "quality": "best", "concept": "Defusing and asking about interests", "feedback": "Acknowledging the constraint calms things down; the open question reveals a hidden interest: visibility.", "reply": "… What matters to me is a two-year contract. My factory needs visibility.", "effects": { "relation": 15, "levier": 5 }, "next": "f3" },
+            { "text": "245 is a no. My price is 170, full stop.", "quality": "trap", "error": "positions", "reply": "Then we have nothing to talk about." },
+            { "text": "Look, management allows me up to €210, so let's find some common ground.", "quality": "trap", "error": "reveal-walkaway", "reply": "210? Great, let's sign at 210 right now." }
+          ]
+        },
+        {
+          "id": "f3", "type": "offer", "stage": 6, "category": "I", "anchor": true,
+          "say": [ { "who": "them", "text": "Right, so what's your offer? I'm at {{value}} {{unit}}." } ],
+          "prompt": "Make your first offer.",
+          "concept": "Anchoring",
+          "feedback": "Your opening is ambitious and justifiable: it leaves room for trading.",
+          "effects": { "levier": 10 },
+          "hint": "Your walk-away point is around €205: open around €165 to €175.",
+          "next": "f4"
+        },
+        {
+          "id": "f4", "stage": 8, "category": "F",
+          "say": [ { "who": "them", "text": "Are you joking? At that price I might as well close the factory!" } ],
+          "prompt": "{{them}} raises their voice. What do you do?",
+          "hint": "Let the anger pass, then bring the discussion back to something to trade.",
+          "options": [
+            { "text": "(A silence.) I understand it's far from your price. Let's look at what could bring us closer: the length of the contract, for example.", "quality": "best", "concept": "Keeping calm and using silence", "feedback": "Silence lets the pressure drop; you bring the discussion back to interests and open a trade.", "reply": "… Two years, now that could interest me.", "effects": { "relation": 10, "levier": 5 }, "next": "f5" },
+            { "text": "You're the one joking, with prices like yours!", "quality": "trap", "error": "emotional", "reply": "Fine, I think we'll stop here." },
+            { "text": "I have an offer at €205 elsewhere. If you don't match it today, it's over, and your other customers will hear about it.", "quality": "trap", "error": "crush", "reply": "Threats now? Go to your other supplier, then." },
+            { "text": "I'll let you think about it, let's talk tomorrow.", "quality": "ok", "concept": "Taking a break", "feedback": "The break avoids escalation, but you lose the momentum of the discussion.", "reply": "(The next day) Right. Where were we?", "effects": { "levier": -5 }, "next": "f5" }
+          ]
+        },
+        {
+          "id": "f5", "type": "offer", "stage": 7, "category": "E", "concession": true,
+          "say": [ { "who": "them", "text": "I'm at {{value}} {{unit}}. Your turn." } ],
+          "prompt": "Make a conditional offer: move a little, and ask for something in return.",
+          "concept": "Conditional concession (\"if… then…\")",
+          "feedback": "Your step towards the other side is paid for with something that helps a department of your company.",
+          "effects": { "relation": 5 },
+          "hint": "Go up by a few euros only, and pick something in return that helps internally.",
+          "next": "f6"
+        },
+        {
+          "id": "f6", "stage": 1, "category": "B",
+          "say": [
+            { "who": "narrator", "text": "{{them2}} joins the meeting." },
+            { "who": "them2", "text": "If we go for two years, I need to spread the deliveries. The first one in April." }
+          ],
+          "prompt": "Production expects a first delivery before 15 March. What do you say?",
+          "allowed": ["Check internally", "Suggest a partial delivery"],
+          "forbidden": ["Commit production without its agreement"],
+          "hint": "Do not promise anything that commits another department without checking.",
+          "options": [
+            { "text": "April is fine, we'll sort it out internally.", "quality": "trap", "error": "beyond-mandate", "reply": "(The next day, production) April? Our lines stop on 15 March without these parts!" },
+            { "text": "Our production needs a first delivery before 15 March. A partial delivery might do: I'll check with them and get back to you within the hour.", "quality": "best", "concept": "Checking internally before committing", "feedback": "You protect your mandate, explain the constraint and suggest a way forward.", "reply": "A partial delivery in March is feasible. Check and come back to us.", "effects": { "interne": 15, "cadre": 5 }, "next": "f7" },
+            { "text": "April is impossible. It's March or nothing.", "quality": "trap", "error": "positions", "reply": "Then it will be nothing." }
+          ]
+        },
+        {
+          "id": "f7", "type": "offer", "stage": 7, "category": "E", "concession": true, "final": true,
+          "say": [ { "who": "them2", "text": "Partial delivery confirmed on your side? Good. The price remains: we are at {{value}} {{unit}}." } ],
+          "speaker": "them2",
+          "prompt": "Final offer: move again, in exchange for something else.",
+          "concept": "Conditional concession (\"if… then…\")",
+          "feedback": "Deal reached within your walk-away point, with something in return for your departments.",
+          "hint": "The other side has a limit you don't know. Stay within your walk-away point and ask for something in return.",
+          "next": "f8"
+        },
+        {
+          "id": "f8", "stage": 9, "category": "G",
+          "say": [ { "who": "them2", "text": "We agree. Very well." } ],
+          "prompt": "How do you close?",
+          "hint": "A deal with several points is summed up point by point, in writing.",
+          "options": [
+            { "text": "To sum up: €{{deal}} per unit, a two-year contract, a first partial delivery before 15 March, and the terms we discussed. I'll send you the minutes tonight; will you confirm them?", "quality": "best", "concept": "Summing up point by point and putting it in writing", "feedback": "Written minutes fix every point and prepare the contract.", "reply": "Perfect, I'll wait for your minutes.", "effects": { "relation": 5, "interne": 5 }, "next": "end" },
+            { "text": "Perfect, let's shake on it; I trust you for the rest.", "quality": "trap", "error": "no-summary", "reply": "(Three weeks later) The three-year warranty? That wasn't in our agreement…" },
+            { "text": "Thanks, I'll send you the purchase order.", "quality": "ok", "feedback": "The purchase order formalises the price, but not the length of the contract or the deliveries.", "next": "end" }
+          ]
+        },
+        { "id": "end", "type": "end", "say": [ { "who": "them", "text": "Well… in the end, it was a good meeting." } ] }
+      ],
+      "solution": {
+        "anchor": 170,
+        "target": 185,
+        "walkaway": 205,
+        "offers": {
+          "f3": { "value": 170 },
+          "f5": { "value": 180, "trade": "pay60" },
+          "f7": { "value": 190, "trade": "march" }
+        },
+        "notes": {
+          "1": "The April request comes late in the meeting, but the expert checked production's needs before going in.",
+          "3": "The walk-away point is €205, not €210: your alternative abroad costs €205, so beyond that it is better to leave."
+        }
+      }
+    },
+    {
+      "id": "freelance",
+      "title": "Your consulting rate",
+      "summary": "You sell an assignment to two people who don't say the same thing, one of them impassive.",
+      "difficulty": 3,
+      "prepHint": "Walk-away point: at least €480 (cooperative) and €500 (your other assignment); keep the stricter. Open well above.",
+      "prepFeedback": "You are selling: your anchor is high, your walk-away point low, and the room between them will serve you.",
+      "roles": {
+        "me": { "label": "You, independent consultant" },
+        "them": [
+          { "key": "them", "label": "The project lead", "temperament": "In a hurry" },
+          { "key": "them2", "label": "The purchasing department", "temperament": "Impassive" }
+        ]
+      },
+      "themes": [
+        { "id": "data", "label": "Data", "vars": { "mission": "redesigning their dashboards", "client": "an organic grocery chain" } },
+        { "id": "rh", "label": "Human resources", "vars": { "mission": "rolling out new payroll software", "client": "a home-care charity" } },
+        { "id": "culture", "label": "Culture", "vars": { "mission": "launching their online ticketing", "client": "a music festival" } }
+      ],
+      "issue": { "label": "Day rate", "unit": "€/day", "min": 350, "max": 800, "step": 10, "side": "sell" },
+      "mandate": {
+        "limit": 480,
+        "from": "your business cooperative",
+        "stakeholders": [
+          { "who": "Your cooperative", "need": "a rate of at least €480 a day" },
+          { "who": "Accounting", "need": "a deposit, for cash flow" },
+          { "who": "Your calendar", "need": "no more than 60 days: another assignment starts afterwards" }
+        ]
+      },
+      "batna": {
+        "me": { "label": "another assignment at €500 a day, in two months", "value": 500 },
+        "them": { "label": "a services company at €600 a day, less specialised", "value": 600 }
+      },
+      "counterpart": {
+        "speaker": "them2",
+        "opening": 450,
+        "reservation": 600,
+        "concessionRate": 0.25,
+        "reciprocity": 1.5,
+        "counterText": "We can go up to {{value}} {{unit}}.",
+        "firmText": "{{value}} {{unit}}. That is our maximum.",
+        "acceptText": "{{deal}} {{unit}}. That is acceptable.",
+        "refuseText": "That is not possible at this rate."
+      },
+      "trades": [
+        { "id": "duration", "label": "a firm 60-day commitment", "effects": { "interne": 10 } },
+        { "id": "deposit", "label": "a 30% deposit on signature", "effects": { "interne": 10 } },
+        { "id": "start", "label": "a start in two weeks rather than Monday", "effects": { "interne": 5 } }
+      ],
+      "onAgreement": "c8",
+      "intro": [
+        { "who": "narrator", "text": "{{client}} contacts you for {{mission}}." },
+        { "who": "narrator", "text": "Two people attend the meeting: {{them}}, the project lead, and {{them2}}, from purchasing." }
+      ],
+      "steps": [
+        {
+          "id": "c1", "stage": 4, "category": "C",
+          "say": [
+            { "who": "them", "text": "We need you from Monday. Budget is not an issue." },
+            { "who": "them2", "text": "The budget is tight. Our ceiling is €450 a day." }
+          ],
+          "prompt": "Your two counterparts contradict each other. What do you do?",
+          "allowed": ["Get them to clarify who arbitrates"],
+          "forbidden": ["Pick the counterpart who suits you"],
+          "hint": "When two counterparts are not aligned, get them to say who decides.",
+          "options": [
+            { "text": "I hear two priorities: starting fast and keeping to the budget. Who arbitrates between the two, and can we agree that this person will approve the deal?", "quality": "best", "concept": "Setting the frame with misaligned counterparts", "feedback": "You name the disagreement without taking sides and get them to say who decides.", "reply": "I sign. But the project matters, of course.", "replyWho": "them2", "effects": { "cadre": 20 }, "next": "c2" },
+            { "text": "Great, if budget is not an issue, let's say €700.", "quality": "trap", "error": "no-decider", "reply": "The project lead does not sign the contracts.", "replyWho": "them2" },
+            { "text": "You should agree among yourselves before asking me to come.", "quality": "trap", "error": "emotional", "reply": "We will see whether we follow up.", "replyWho": "them2" }
+          ]
+        },
+        {
+          "id": "c2", "stage": 5, "category": "D",
+          "say": [ { "who": "them2", "text": "Fine. What is your rate?" } ],
+          "prompt": "{{them2}} stays impassive and says nothing more. What do you answer?",
+          "hint": "With an impassive person, rely on facts: ask what will measure success.",
+          "options": [
+            { "text": "Before we talk about rates, help me understand: what will make this assignment a success in six months?", "quality": "best", "concept": "Asking an impassive counterpart about interests", "feedback": "A factual question gets even a closed counterpart talking; you learn what really matters to each of them.", "reply": "Going live before the summer, without depending on a contractor afterwards.", "replyWho": "them", "effects": { "relation": 10, "levier": 5 }, "next": "c3" },
+            { "text": "I can't go below €480, but above that we can talk.", "quality": "trap", "error": "reveal-walkaway", "reply": "€480, then. Let's start from there.", "replyWho": "them2" },
+            { "text": "My rate is €700, it's my standard rate, it's not negotiable.", "quality": "trap", "error": "positions", "reply": "In that case, we will consult other providers.", "replyWho": "them2" }
+          ]
+        },
+        {
+          "id": "c3", "type": "offer", "stage": 6, "category": "I", "anchor": true,
+          "say": [ { "who": "them2", "text": "We were thinking of {{value}} {{unit}}. Your proposal?" } ],
+          "prompt": "State your opening rate.",
+          "concept": "Anchoring",
+          "feedback": "A high opening, backed by the value of the assignment.",
+          "effects": { "levier": 10 },
+          "hint": "Your walk-away point is around €500: open much higher, around €700.",
+          "next": "c4"
+        },
+        {
+          "id": "c4", "stage": 2, "category": "H",
+          "say": [ { "who": "them2", "text": "A services company offers us a full team at €600 a day." } ],
+          "prompt": "{{them2}} plays their alternative. How do you react?",
+          "hint": "Point out your own strengths and alternative, without threatening.",
+          "options": [
+            { "text": "That's a serious option. What I bring on top is expertise targeted at your need and a quick start. And I too have another assignment starting in two months.", "quality": "best", "concept": "Using your sources of power without threatening", "feedback": "You recall your value and your alternative: it's a signal, not a threat.", "reply": "We take note.", "replyWho": "them2", "effects": { "levier": 15 }, "next": "c5" },
+            { "text": "They'll charge you double for juniors. Sign with me today, or I take the other assignment.", "quality": "trap", "error": "crush", "reply": "We are not fond of ultimatums.", "replyWho": "them2" },
+            { "text": "Oh… in that case I can go down to €550.", "quality": "trap", "error": "free-concession", "reply": "€550, very well. And the deposit, do you really need it?", "replyWho": "them2" }
+          ]
+        },
+        {
+          "id": "c5", "type": "offer", "stage": 7, "category": "E", "concession": true,
+          "say": [ { "who": "them", "text": "We really need to move forward…" } ],
+          "prompt": "Take a step towards them, in exchange for something.",
+          "concept": "Conditional concession (\"if… then…\")",
+          "feedback": "You lower your rate a little, but in exchange for a guarantee that helps you.",
+          "effects": { "relation": 5 },
+          "hint": "Lower your rate a little, and ask for example for a commitment on duration.",
+          "next": "c6"
+        },
+        {
+          "id": "c6", "stage": 8, "category": "F",
+          "say": [ { "who": "them2", "text": "We have already come a long way. It's {{value}} {{unit}}, or we leave it there." } ],
+          "prompt": "It's an ultimatum. What do you say?",
+          "hint": "Name the pressure calmly, then come back to what is still to be settled.",
+          "options": [
+            { "text": "I understand you need to close. Before we talk about a \"last word\", let's look at what is still between us: the deposit and the start date.", "quality": "best", "concept": "Naming the tactic without getting angry", "feedback": "You acknowledge the tactic without accepting it, and open other things to trade.", "reply": "… Very well. Let's talk about the deposit.", "replyWho": "them2", "effects": { "relation": 5, "levier": 10 }, "next": "c7" },
+            { "text": "Fine, then let's leave it there!", "quality": "trap", "error": "emotional", "reply": "(The project lead) Wait! We're not going to lose everything over a few euros…", "replyWho": "them" },
+            { "text": "OK, I accept your price.", "quality": "trap", "error": "free-concession", "reply": "Perfect. And no deposit, of course.", "replyWho": "them2" },
+            { "text": "May I have 24 hours to think about it?", "quality": "ok", "concept": "Taking a break", "feedback": "The break is legitimate, but you leave the ultimatum unanswered.", "reply": "24 hours, no more.", "replyWho": "them2", "next": "c7" }
+          ]
+        },
+        {
+          "id": "c7", "type": "offer", "stage": 7, "category": "E", "concession": true, "final": true,
+          "say": [ { "who": "them2", "text": "Your final proposal?" } ],
+          "prompt": "Final offer, in exchange for something else.",
+          "concept": "Conditional concession (\"if… then…\")",
+          "feedback": "Deal above your walk-away point, with guarantees for your cash flow and your calendar.",
+          "hint": "The other side has a ceiling it does not disclose. Stay above your walk-away point and ask for something in return.",
+          "next": "c8"
+        },
+        {
+          "id": "c8", "stage": 9, "category": "G",
+          "say": [ { "who": "them", "text": "Great, when do we start?" } ],
+          "prompt": "How do you close?",
+          "hint": "Sum up each point and send a written proposal.",
+          "options": [
+            { "text": "To sum up: €{{deal}} a day, a 60-day commitment, a 30% deposit, starting in two weeks. I'll send you the written proposal today.", "quality": "best", "concept": "Summing up point by point and putting it in writing", "feedback": "Every point is fixed in writing: no room left for misunderstandings.", "reply": "Perfect. I'll have it signed as soon as it arrives.", "replyWho": "them2", "effects": { "relation": 5 }, "next": "end" },
+            { "text": "Monday, if you like! We'll see the details as we go.", "quality": "trap", "error": "no-summary", "reply": "(End of the month) A deposit? Nothing like that is in our order.", "replyWho": "them2" },
+            { "text": "In two weeks. I can't wait to start!", "quality": "ok", "feedback": "Enthusiasm is welcome, but nothing is in writing.", "next": "end" }
+          ]
+        },
+        { "id": "end", "type": "end", "say": [ { "who": "them", "text": "Looking forward to working together!" } ] }
+      ],
+      "solution": {
+        "anchor": 720,
+        "target": 620,
+        "walkaway": 500,
+        "offers": {
+          "c3": { "value": 720 },
+          "c5": { "value": 660, "trade": "duration" },
+          "c7": { "value": 600, "trade": "deposit" }
+        },
+        "notes": {
+          "2": "The expert assessed both alternatives before the meeting: yours at €500, theirs at €600. Their ceiling could hardly exceed €600.",
+          "3": "The walk-away point is €500, not €480: below €500, your other assignment pays more."
+        }
+      }
+    }
+  ]
+}

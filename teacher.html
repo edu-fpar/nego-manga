@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nego Trainer — espace enseignant</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .teacher { max-width: 980px; margin: 0 auto; }
+    .teacher textarea { width: 100%; min-height: 220px; font: 13px/1.4 ui-monospace, Consolas, monospace; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+    .teacher label.f { display: block; margin: 8px 0; }
+    .teacher label.f input[type=text], .teacher label.f select { width: 100%; max-width: 520px; font: inherit; padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+    .traps { columns: 2; }
+    .report li { margin: 3px 0; }
+    .report .err { color: var(--bad); }
+    .report .warn { color: var(--them); }
+    .report .okk { color: var(--ok); font-weight: 600; }
+    ol.steps li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header class="topbar"><a href="index.html#/" class="brand"><span aria-hidden="true">🤝</span> Nego Trainer — espace enseignant</a><a class="btn small" href="index.html#/">← Retour à l'outil</a></header>
+  <main id="app" class="teacher">
+    <section class="panel">
+      <h1>Créer vos propres scénarios</h1>
+      <p>Le contenu de l'outil (personnages, catégories, pièges, scénarios) est un simple fichier texte au format JSON. Trois façons de créer le vôtre :</p>
+      <ol class="steps">
+        <li><b>Avec une IA</b> : remplissez le formulaire ci-dessous, copiez le prompt dans l'IA de votre choix, puis collez sa réponse dans la partie 2 pour la vérifier.</li>
+        <li><b>À la main</b> : partez de <a href="content/fr.json">content/fr.json</a> et suivez la <a href="docs/FORMAT.md">documentation du format</a>.</li>
+        <li><b>Partager</b> : une fois le contenu validé, téléchargez le fichier ou copiez un lien qui contient tout le contenu (aucun serveur nécessaire).</li>
+      </ol>
+      <p class="small muted">Guide d'une page : <a href="GUIDE-ENSEIGNANT.md">GUIDE-ENSEIGNANT.md</a>. Vérification en ligne de commande : <code>node tools/check-content.js mon-fichier.json</code>.</p>
+    </section>
+
+    <section class="panel">
+      <h2>1. Préparer le prompt pour une IA</h2>
+      <label class="f">Langue du scénario
+        <select id="pLang"><option value="fr">Français</option><option value="en">English</option></select></label>
+      <label class="f">Situation de négociation (secteur, objet, contexte)
+        <input type="text" id="pSituation" value="Négociation d'un contrat de maintenance informatique entre une PME et un prestataire"></label>
+      <label class="f">L'apprenant…
+        <select id="pSide"><option value="buy">achète (plus bas = mieux)</option><option value="sell">vend (plus haut = mieux)</option></select></label>
+      <label class="f">Tempérament de l'interlocuteur principal
+        <select id="pTemper"><option>Colérique</option><option>Impassible</option><option>Fuyant</option><option>Introverti</option><option>Cordial</option><option>Pressé</option></select></label>
+      <label class="f"><input type="checkbox" id="pTwo" checked> Deux interlocuteurs en face (dont un qui décide)</label>
+      <label class="f">Public
+        <input type="text" id="pAudience" value="Étudiants de Master (bac+4/5), notions de BATNA et de ZOPA déjà vues"></label>
+      <fieldset class="f"><legend>Pièges à faire rencontrer</legend><div class="traps" id="pTraps"></div></fieldset>
+      <label class="f">Consignes supplémentaires (facultatif)
+        <input type="text" id="pExtra" placeholder="ex. : intégrer une contrainte de délai de livraison"></label>
+      <p class="row"><button type="button" class="btn primary" id="genPrompt">Générer le prompt</button><button type="button" class="btn" id="copyPrompt">Copier le prompt</button><span id="copyMsg" class="small muted"></span></p>
+      <textarea id="promptOut" readonly aria-label="Prompt à copier"></textarea>
+    </section>
+
+    <section class="panel">
+      <h2>2. Vérifier le contenu renvoyé par l'IA (ou votre fichier)</h2>
+      <p class="small">Collez un scénario seul (il sera ajouté aux personnages, catégories et pièges de l'exemple) ou un fichier de contenu complet.</p>
+      <textarea id="checkIn" aria-label="Contenu à vérifier" placeholder='{ "id": "mon-scenario", "title": "…", … }'></textarea>
+      <p class="row"><label class="small"><input type="checkbox" id="keepExamples"> Garder aussi les scénarios d'exemple</label>
+        <label class="small">ou charger un fichier <input type="file" id="checkFile" accept=".json,application/json"></label></p>
+      <p class="row"><button type="button" class="btn primary" id="checkBtn">Vérifier</button></p>
+      <div id="report" class="report" aria-live="polite"></div>
+      <p class="row" id="okActions" hidden><a class="btn primary" id="openBtn" target="_blank" rel="noopener">▶ Ouvrir dans l'outil</a><button type="button" class="btn" id="dlBtn">⬇ Télécharger le fichier</button><button type="button" class="btn" id="linkBtn">🔗 Copier le lien de partage</button><span id="linkMsg" class="small muted"></span></p>
+    </section>
+  </main>
+  <footer class="foot">Nego Trainer — François Parlant</footer>
+  <script src="js/engine.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/teacher.js"></script>
+</body>
+</html>

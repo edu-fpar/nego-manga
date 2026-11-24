@@ -1,0 +1,28 @@
+# Nego Trainer
+
+> Outil web pédagogique (sans serveur ni compte) pour s'entraîner à la négociation : l'apprenant prépare (ancre, objectif, plancher sur une réglette où la zone d'accord devient visible), dialogue avec un interlocuteur au tempérament donné, fait des offres chiffrées, puis revoit la solution experte pas à pas. Le contenu est entièrement dans un fichier JSON, séparé du moteur.
+
+Public : étudiants de Master / école (bac+4/5). Langues : français, anglais.
+
+## Créer ou modifier du contenu
+
+- [Format des fichiers de contenu](docs/FORMAT.md) : structure complète, champs, exemple complet.
+- [Exemple français](content/fr.json) et [exemple anglais](content/en.json) : trois scénarios chacun (tutoriel, fournisseur colérique, consultant face à deux interlocuteurs).
+- [Skill d'écriture de contenu](skill/nego-trainer-content/SKILL.md) : procédure pour un agent IA.
+- [Guide enseignant](GUIDE-ENSEIGNANT.md) : une page.
+- Vérification : `node tools/check-content.js fichier.json` fait tourner le moteur sur le fichier (validation, solution jouée de bout en bout, relecture générée).
+
+## Règles du moteur (js/engine.js)
+
+- Le plancher (walkaway) ne doit pas dépasser le mandat (`beyond-mandate`) ; l'ancre doit en être éloignée d'au moins `anchorMinGap` × largeur de la réglette (`anchor-too-close`).
+- Dans une étape `offer` avec `concession: true`, l'apprenant doit se rapprocher de l'autre ET demander une contrepartie (`trades`) ; sinon `free-concession` (bouge sans contrepartie) ou `positions` (ne bouge pas).
+- Contre-offre de l'autre partie : nouvelle position = position + (offre − position) × concessionRate (× reciprocity si contrepartie), bornée par `counterpart.reservation`, arrondie au `step`.
+- Étape `final: true` : acceptée si l'offre est au moins aussi bonne pour l'autre que sa `reservation`, sinon refusée.
+- Les pièges des étapes `choice` sont déclarés dans les options (`quality: "trap"`, `error`, `reply`).
+- La relecture experte est générée depuis `solution` et triée selon `sequence` (ordre de raisonnement de l'expert).
+
+## Code
+
+- [index.html](index.html), [js/app.js](js/app.js) : interface apprenant.
+- [teacher.html](teacher.html), [js/teacher.js](js/teacher.js) : prompt prêt à coller pour une IA et vérification du contenu renvoyé.
+- [js/engine.js](js/engine.js) : moteur sans DOM, utilisable dans le navigateur et dans Node.
