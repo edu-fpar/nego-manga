@@ -25,6 +25,7 @@
 
 ## Pour les humains
 
+- [Intro animée](intro.html) : le jeu en 26 secondes (`?lang=fr|en|es`).
 - Jouer : `index.html` (`?lang=fr|en|es`, `?scenario=<id>`, `?md=<adresse>`, `?z=<texte compressé>`, `#/play/<situation>/<graine>/<personnage>`).
 - [Espace enseignant](teacher.html) : consigne prête à copier, vérification dans le navigateur, skill.
 - Export SCORM 1.2 / 2004 : dans le jeu (Réglages ⚙ → « Exporter en SCORM ») ou `node tools/export-scorm.js`.

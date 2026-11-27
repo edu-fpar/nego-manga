@@ -2,6 +2,8 @@
 
 [Français](README.md) · [Español](README.es.md)
 
+🎬 **[Nego Manga in 26 seconds](intro.html?lang=en)**: the animated intro (EN, FR, ES).
+
 An **interactive vertical manga** for practicing negotiation. At the bottom of the story, the other side is waiting. You **throw a token** (Anger, Silence, If… then, Who decides?…). The **reaction panels** draw themselves as you scroll, and the **gauges** move when you read the panel that shows the consequence. The other side's **hidden profile** (stress resistance, leverage, decision power) is worked out as in Mastermind and revealed at the end.
 
 <p align="center">
@@ -21,7 +23,7 @@ The game is **free**, with no account, no installation and no data sent anywhere
 - **AI**: a ready-to-copy prompt, a **skill** with a checker, `llms.txt`. An AI can convert a case or a situation into the game's format. → [teacher space](teacher.html)
 - **Lab**: create panel recipes, characters, styles and situations, with a live preview. → [lab](lab.html)
 
-To run the game, open `index.html` served by a web server: UwAmp (`http://localhost/edu-fpar/nego-trainer/`) or `python -m http.server` at the root.
+To run the game, open `index.html` served by a web server: UwAmp (`http://localhost/edu-fpar/nego-trainer/`) or `python -m http.server` at the root. On the first visit, the animated intro opens once; the “🎬 Watch the intro” button plays it again (home screen and ⚙️). It never opens on a direct link or in a SCORM package; `?intro=0` turns it off.
 
 ## How to play
 
@@ -102,7 +104,7 @@ The package contains the full game, the scenario (or situation) and the language
 ## For developers
 
 ```
-index.html · planche.html · teacher.html · lab.html
+index.html · intro.html · planche.html · teacher.html · lab.html
 css/styles.css     style packs (variables)            css/manga.css   puppet, panels, bubbles, effects
 css/hud.css        screens, HUD, hand, sharing, stream
 js/engine.js       engine (rules, no DOM)             js/director.js  event → panel specs (no DOM)
@@ -111,7 +113,8 @@ js/panels.js       spec → DOM                          js/scroll.js    scrolli
 js/hud.js · js/stream.js · js/app.js                   js/i18n.js      languages
 js/scenario.js     markdown scenarios                  js/checker.js   checking (browser and Node)
 js/share.js        links, QR                           js/scorm.js · js/scorm-runtime.js   SCORM
-js/custom.js · js/lab.js   lab templates
+js/custom.js · js/lab.js   lab templates           js/intro-launcher.js  intro on first visit
+intro/kit/anim.{css,js}    copy of anim-kit (intro engine)        intro/data.js  game data for the intro
 data/{game,manga}.{fr,en,es}.json   rules and ALL the text
 scenarios/<language>/*.md · skill/ · docs/ · tools/ · visuels/ · vendor/ · fonts/ (Bangers, Comic Neue: OFL)
 ```
@@ -124,6 +127,7 @@ scenarios/<language>/*.md · skill/ · docs/ · tools/ · visuels/ · vendor/ ·
 | `node tools/build-scenarios.js` | `scenarios/index.json` |
 | `node tools/build-skill.js` | the skill and its `.skill` archive |
 | `node tools/export-scorm.js` | a SCORM package |
+| `node tools/build-intro.js` | `intro/data.js`, after changing `data/` |
 | `node tools/screenshots.js` | the screenshots and visuals in `visuels/<language>/` ([catalog](visuels/README.md)) |
 
 To **add a reaction, a character or a style** by hand: `data/manga.<language>.json` (`recipes`, `characters`, `styles`) and `css/styles.css`, in all three languages. Then run `node tools/i18n-check.js`. The lab produces these same blocks. The principle: *the director translates, the artist draws, scrolling drives time*. The design documents are in [docs/conception/](docs/conception/).

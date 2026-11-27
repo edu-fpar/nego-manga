@@ -2,6 +2,8 @@
 
 [Français](README.md) · [English](README.en.md)
 
+🎬 **[Nego Manga en 26 segundos](intro.html?lang=es)**: la intro animada (ES, FR, EN).
+
 Un **manga vertical interactivo** para entrenarse en negociación. Al final de la historia, la otra parte espera. Usted **lanza una ficha** (Enfado, Silencio, Si… entonces, ¿Quién decide?…). Las **viñetas de reacción** se dibujan a medida que se desplaza, y los **indicadores** se mueven cuando lee la viñeta que muestra la consecuencia. El **perfil oculto** de la otra parte (resistencia al estrés, relación de fuerzas, poder de decisión) se adivina como en el Mastermind y se revela al final.
 
 <p align="center">
@@ -21,7 +23,7 @@ El juego es **gratuito**, sin cuenta, sin instalación y sin envío de datos. No
 - **IA**: una consigna lista para copiar, una **skill** con verificador, `llms.txt`. Una IA puede convertir un caso o una situación al formato del juego. → [espacio docente](teacher.html)
 - **Laboratorio**: cree recetas de viñetas, personajes, estilos y situaciones, con vista previa en directo. → [lab](lab.html)
 
-Para iniciar el juego, abra `index.html` servido por un servidor web: UwAmp (`http://localhost/edu-fpar/nego-trainer/`) o `python -m http.server` en la raíz.
+Para iniciar el juego, abra `index.html` servido por un servidor web: UwAmp (`http://localhost/edu-fpar/nego-trainer/`) o `python -m http.server` en la raíz. En la primera visita, la intro animada se abre una vez; el botón «🎬 Ver la intro» la vuelve a reproducir (inicio y ⚙️). Nunca se abre con un enlace directo ni en un paquete SCORM; `?intro=0` la desactiva.
 
 ## Cómo jugar
 
@@ -102,7 +104,7 @@ El paquete contiene el juego completo, el escenario (o la situación) y el idiom
 ## Para desarrollar
 
 ```
-index.html · planche.html · teacher.html · lab.html
+index.html · intro.html · planche.html · teacher.html · lab.html
 css/styles.css     packs de estilo (variables)        css/manga.css   muñeco, viñetas, burbujas, efectos
 css/hud.css        pantallas, HUD, mano, compartir, stream
 js/engine.js       motor (reglas, sin DOM)             js/director.js  evento → specs de viñetas (sin DOM)
@@ -111,7 +113,8 @@ js/panels.js       spec → DOM                          js/scroll.js    el desp
 js/hud.js · js/stream.js · js/app.js                   js/i18n.js      idiomas
 js/scenario.js     escenarios markdown                 js/checker.js   verificación (navegador y Node)
 js/share.js        enlaces, QR                         js/scorm.js · js/scorm-runtime.js   SCORM
-js/custom.js · js/lab.js   plantillas del laboratorio
+js/custom.js · js/lab.js   plantillas del laboratorio   js/intro-launcher.js  intro en la primera visita
+intro/kit/anim.{css,js}    copia de anim-kit (motor de la intro)   intro/data.js  datos del juego para la intro
 data/{game,manga}.{fr,en,es}.json   reglas y TODO el texto
 scenarios/<idioma>/*.md · skill/ · docs/ · tools/ · visuels/ · vendor/ · fonts/ (Bangers, Comic Neue: OFL)
 ```
@@ -124,6 +127,7 @@ scenarios/<idioma>/*.md · skill/ · docs/ · tools/ · visuels/ · vendor/ · f
 | `node tools/build-scenarios.js` | `scenarios/index.json` |
 | `node tools/build-skill.js` | la skill y su archivo `.skill` |
 | `node tools/export-scorm.js` | un paquete SCORM |
+| `node tools/build-intro.js` | `intro/data.js`, tras modificar `data/` |
 | `node tools/screenshots.js` | las capturas y visuales de `visuels/<idioma>/` ([catálogo](visuels/README.md)) |
 
 Para **añadir una reacción, un personaje o un estilo** a mano: `data/manga.<idioma>.json` (`recipes`, `characters`, `styles`) y `css/styles.css`, en los tres idiomas. Después ejecute `node tools/i18n-check.js`. El laboratorio produce estos mismos bloques. El principio: *el director traduce, el dibujante dibuja, el desplazamiento controla el tiempo*. Los documentos de diseño están en [docs/conception/](docs/conception/).

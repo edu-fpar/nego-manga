@@ -282,4 +282,7 @@ html.stream.no-chat .chat { display: none; }
 html.embed [data-act="share"], html.embed [data-act="scorm"], html.embed a[href="#/"], html.embed .back { display: none !important; }
 
 .home-teacher { position: relative; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--caption-ink); background: var(--caption-bg); padding: 4px 10px; border: 2px solid var(--ink); text-decoration: none; }
-html.embed a[href^="teacher.html"], html.embed a[href^="lab.html"] { display: none !important; }
+html.embed a[href^="teacher.html"], html.embed a[href^="lab.html"], html.embed [data-act="intro"] { display: none !important; }
+.home-intro { margin-top: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.intro-overlay { position: fixed; inset: 0; z-index: 10000; background: #16131f; }
+.intro-overlay iframe { width: 100%; height: 100%; border: 0; display: block; }

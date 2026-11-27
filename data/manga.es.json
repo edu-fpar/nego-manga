@@ -193,6 +193,8 @@
   "scormDone": "Paquete descargado: {file}",
   "scormFree": "Situación libre: {situation}",
   "teacherLink": "Espacio docente",
+  "introLink": "Ver la intro",
+  "introTitle": "Vídeo de presentación",
   "labLink": "Laboratorio"
  },
  "moves": {

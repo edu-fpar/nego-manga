@@ -193,6 +193,8 @@
   "scormDone": "Package downloaded: {file}",
   "scormFree": "Free situation: {situation}",
   "teacherLink": "Teacher space",
+  "introLink": "Watch the intro",
+  "introTitle": "Intro video",
   "labLink": "Template lab"
  },
  "moves": {

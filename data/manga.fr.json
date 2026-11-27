@@ -193,6 +193,8 @@
   "scormDone": "Paquet téléchargé : {file}",
   "scormFree": "Situation libre : {situation}",
   "teacherLink": "Espace enseignant",
+  "introLink": "Revoir l'intro",
+  "introTitle": "Vidéo de présentation",
   "labLink": "Lab des gabarits"
  },
  "moves": {
