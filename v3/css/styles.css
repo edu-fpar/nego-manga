@@ -1,0 +1,68 @@
+/* Nego Manga — packs de style : VARIABLES UNIQUEMENT.
+   Un pack s'applique à tout élément portant data-style (la racine dans le jeu, un bloc dans la planche).
+   Ajouter un style = copier un bloc, changer les valeurs. */
+
+[data-style="encre"] {
+  --paper: #fbfaf7; --ink: #111; --lw: 2.6;
+  --shirt: url(#tn-mid); --hair-hi: #fff;
+  --iris: #1a1a1a; --fury: #d0021b; --accent: #d0021b;
+  --shade: url(#tn-light); --shade-op: .55;
+  --bg-a: #fff; --bg-b: #fff; --bg-tone: url(#tn-mid); --bg-soft: url(#tn-grey);
+  --bg-hot: #fff; --bg-hot-lines: #111; --bolt: #111; --bolt-stroke: #fff;
+  --bg-dark: #111; --bg-dark-tn: url(#tn-dark); --speed: #111; --desk: url(#tn-mid); --door-light: #fff;
+  --petal: #fff; --heart: #111; --spark: #fff;
+  --sfx-fill: #111; --sfx-stroke: #fff; --sfx-shadow: #bdbdbd;
+  --bubble: #fff; --bubble-ink: #111; --bubble-bw: 2.5px;
+  --font-bub: "Comic Neue", "Comic Sans MS", system-ui, sans-serif; --bub-w: 700;
+  --font-sfx: "Bangers", Impact, "Arial Black", sans-serif;
+  --caption-bg: #111; --caption-ink: #fff;
+  --panel-gap: #111; --panel-line: #111;
+  --sil: #111; --sil-rim: #fff;
+  --badge-bg: #111; --badge-ink: #fff;
+  --page: #e9e7e2;
+}
+
+[data-style="webtoon"] {
+  --paper: #fff7ef; --ink: #3a2626; --lw: 2;
+  --hair-hi: rgba(255,255,255,.4);
+  --iris: #6a4cff; --fury: #e10600; --accent: #ff4d6d;
+  --shade: #7a2a4a; --shade-op: .14;
+  --bg-a: #ffe3ec; --bg-b: #e9e3ff; --bg-tone: url(#tn-pink); --bg-soft: #fff0f5;
+  --bg-hot: #ffd6e0; --bg-hot-lines: #ff8fab; --bolt: #ffd400; --bolt-stroke: #3a2626;
+  --bg-dark: #2b1d3a; --bg-dark-tn: #2b1d3a; --speed: #ff8fab; --desk: #c9b8ff; --door-light: #fff3c4;
+  --petal: #ffc2d4; --heart: #ffd400; --spark: #fff;
+  --sfx-fill: #ff4d6d; --sfx-stroke: #fff; --sfx-shadow: #3a2626;
+  --bubble: #fff; --bubble-ink: #3a2626; --bubble-bw: 2px;
+  --font-bub: "Comic Neue", "Comic Sans MS", system-ui, sans-serif; --bub-w: 700;
+  --font-sfx: "Bangers", Impact, "Arial Black", sans-serif;
+  --caption-bg: #fff; --caption-ink: #3a2626;
+  --panel-gap: #fff7ef; --panel-line: transparent;
+  --sil: #2b1d3a; --sil-rim: #fff3c4;
+  --badge-bg: #6a4cff; --badge-ink: #fff;
+  --page: #fff7ef;
+}
+
+[data-style="choc"] {
+  --paper: #0b0b0b; --ink: #000; --lw: 3.2;
+  --hair-hi: #fff;
+  --iris: #141414; --fury: #ffd400; --accent: #ffd400;
+  --shade: #000; --shade-op: .5;
+  --bg-a: #e10600; --bg-b: url(#tn-red); --bg-tone: url(#tn-black); --bg-soft: #ffd400;
+  --bg-hot: #e10600; --bg-hot-lines: #000; --bolt: #ffd400; --bolt-stroke: #000;
+  --bg-dark: #0b0b0b; --bg-dark-tn: url(#tn-black); --speed: #000; --desk: #000; --door-light: #ffd400;
+  --petal: #fff; --heart: #e10600; --spark: #fff;
+  --sfx-fill: #ffd400; --sfx-stroke: #000; --sfx-shadow: #e10600;
+  --bubble: #fff; --bubble-ink: #000; --bubble-bw: 3px;
+  --font-bub: "Bangers", Impact, "Arial Black", sans-serif; --bub-w: 400;
+  --font-sfx: "Bangers", Impact, "Arial Black", sans-serif;
+  --caption-bg: #ffd400; --caption-ink: #000;
+  --panel-gap: #000; --panel-line: #000;
+  --sil: #000; --sil-rim: #ffd400;
+  --badge-bg: #ffd400; --badge-ink: #000;
+  --page: #141414;
+}
+
+/* Couleurs du personnage : résolues SUR le pantin (où vivent --c-skin, --c-hair…). */
+[data-style="encre"] .chr   { --skin: var(--c-skin-bw); --hair: var(--c-hair-bw); }
+[data-style="webtoon"] .chr { --skin: var(--c-skin); --hair: var(--c-hair); --shirt: var(--c-shirt); }
+[data-style="choc"] .chr    { --skin: var(--c-skin); --hair: var(--c-hair); --shirt: #111; }
