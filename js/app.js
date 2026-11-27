@@ -1,12 +1,14 @@
 /*!
  * Nego Manga — écrans (accueil → choix → partie → fin), routage par #, réglages.
  * Routes : #/  ·  #/choose[/<situation>]  ·  #/play/<situation>/<graine>[/<interlocuteur>]
+ * Langue : ?lang=fr|en|es (js/i18n.js). Changer de langue recharge la page et rejoue les coups de la partie en cours.
  */
 (function (root) {
   'use strict';
   var doc = root.document, html = doc.documentElement;
   var E = root.DuelEngine, D = root.Director, P = root.Panels, B = root.Backgrounds, PU = root.Puppet;
   var pending = [];
+  var LANG = 'fr', RESUME = 'nego-manga.resume';
   var G, M, S = { style: 'encre', fx: true, who: null, coach: null, stream: true, chat: true, drama: true }, game = null, ctx = null, log = [], busy = false, waitFor = null, coachTimer = 0;
   var KEY = 'nego-manga-v3';
 
@@ -46,7 +48,7 @@
       '<div class="actor">' + PU.face(c, 'smug', { shot: 'gros', label: '', style: '--cx:6%;--cw:88%;--ch:58%' }) + '</div></div>' +
       '<h1 class="title">' + esc(M.ui.homeTitle) + '</h1>' +
       '<p class="sub">' + esc(M.ui.homeSub) + '</p>' +
-      '<a class="big-btn" href="#/choose">' + esc(M.ui.play) + ' ▶</a></div>';
+      '<a class="big-btn" href="#/choose">' + esc(M.ui.play) + ' ▶</a>' + langChips('home-langs') + '</div>';
   }
 
   // ---------- choix ----------
@@ -89,7 +91,7 @@
   }
 
   // ---------- partie ----------
-  function start(sit, seed, who) {
+  function start(sit, seed, who, moves) {
     screen('play');
     root.scrollTo(0, 0);
     game = E.newGame(G, sit, seed);
@@ -105,7 +107,27 @@
     root.Hud.setHand({ g: game, locked: false, away: false, ended: false });
     say(op.aria);
     root.Stream.start(game, ctx);
+    if (moves && moves.length) replay(moves);
   }
+
+  /** Rejoue des coups sans animation ni commentaires (changement de langue, reprise SCORM). */
+  function replay(moves) {
+    moves.forEach(function (m) {
+      if (game.status !== 'play') return;
+      var entry = m === 'wait' ? E.wait(G, game) : E.play(G, game, m);
+      if (!entry) return;
+      var out = D.turn(ctx, entry, game);
+      log.push({ move: entry.move, react: out.react, tone: out.tone, concept: out.concept, events: out.events });
+      append(out.panels);
+    });
+    var snap = D.snapshot(game);
+    root.Hud.show(snap); root.Stream.band(snap); drama(snap);
+    if (game.status !== 'play') { root.Hud.setHand({ g: game, ended: true, locked: false }); recap(); }
+    else root.Hud.setHand({ g: game, away: game.presence === 'away', locked: false });
+    var last = $('#strip').lastElementChild;
+    if (last) setTimeout(function () { last.scrollIntoView({ block: 'center' }); }, 60);
+  }
+  function moveList() { return log.map(function (l) { return l.move; }); }
 
   function append(specs) {
     var strip = $('#strip'), els = [];
@@ -244,6 +266,7 @@
     var u = M.ui;
     var sty = M.styles.map(function (s) { return '<button type="button" class="chip" data-style-pick="' + s.id + '" aria-pressed="' + (S.style === s.id) + '">' + esc(s.label) + '</button>'; }).join('');
     sheet('<h2>' + esc(u.settingsTitle) + '</h2>' +
+      '<div class="setrow"><span>' + esc(u.language) + '</span>' + langChips() + '</div>' +
       '<div class="setrow"><span>' + esc(u.style) + '</span><div>' + sty + '</div></div>' +
       '<div class="setrow"><span>' + esc(u.effects) + '</span><div><button type="button" class="chip" data-fx="1" aria-pressed="' + S.fx + '">' + esc(u.on) + '</button><button type="button" class="chip" data-fx="0" aria-pressed="' + !S.fx + '">' + esc(u.off) + '</button></div></div>' +
       toggle(u.drama, 'drama') + toggle(u.stream, 'stream') + toggle(u.chat, 'chat') +
@@ -257,6 +280,28 @@
     });
   }
 
+  // ---------- langue ----------
+  function langChips(cls) {
+    return '<div class="langs ' + (cls || '') + '" role="group" aria-label="' + esc(M.ui.language) + '">' + root.I18n.LANGS.map(function (l) {
+      return '<button type="button" class="chip" data-lang="' + l + '" lang="' + l + '" aria-pressed="' + (l === LANG) + '">' + esc(M.ui.languages[l]) + '</button>';
+    }).join('') + '</div>';
+  }
+  function setLang(l) {
+    if (!root.I18n.norm(l) || l === LANG) return;
+    root.I18n.remember(l);
+    try { if (game && html.dataset.screen === 'play') root.sessionStorage.setItem(RESUME, JSON.stringify({ hash: location.hash, moves: moveList(), guess: game.guess })); } catch (e) { /* rien */ }
+    var q = new URLSearchParams(location.search); q.set('lang', l);
+    location.replace(location.pathname + '?' + q.toString() + location.hash);
+  }
+  function takeResume() {
+    try {
+      var r = JSON.parse(root.sessionStorage.getItem(RESUME) || 'null');
+      root.sessionStorage.removeItem(RESUME);
+      return r && r.hash === location.hash ? r : null;
+    } catch (e) { return null; }
+  }
+  doc.addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); });
+
   // ---------- routage ----------
   function route() {
     $('#sheet').hidden = true;
@@ -264,13 +309,17 @@
     if (h[0] === 'play' && h[1]) {
       var who = h[3] || S.who;
       if (!charOf(who)) { pick.sit = h[1]; choose(); return; }
-      start(h[1], (+h[2] >>> 0) || 1, who);
+      var res = takeResume();
+      start(h[1], (+h[2] >>> 0) || 1, who, res && res.moves);
+      if (res && res.guess) game.guess = res.guess;
     } else if (h[0] === 'choose') choose(h[1]);
     else home();
   }
 
-  Promise.all(['data/game.fr.json', 'data/manga.fr.json'].map(function (u) { return fetch(u).then(function (r) { return r.json(); }); })).then(function (d) {
-    G = d[0]; M = d[1];
+  LANG = root.I18n.detect();
+  root.I18n.load(LANG).then(function (d) {
+    G = d.game; M = d.manga;
+    html.lang = LANG;
     load();
     doc.title = M.title;
     $('#hand').setAttribute('aria-label', M.ui.handLabel);
@@ -293,5 +342,5 @@
     route();
   });
 
-  root.App = { state: function () { return { game: game, log: log, busy: busy }; } };
+  root.App = { state: function () { return { game: game, log: log, busy: busy, lang: LANG, moves: moveList() }; } };
 })(typeof self !== 'undefined' ? self : this);

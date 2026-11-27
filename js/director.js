@@ -117,6 +117,12 @@
   function opening(ctx, g) {
     var o = ctx.manga.openings[g.situation] || ctx.manga.openings.angry;
     var r = rng(ctx.seed * 13 + 1);
+    if (o.panels && o.panels.length) {   // ouverture écrite par un scénario (cases explicites)
+      var ps = o.panels.map(function (p, i) { return build(ctx, p, r, { kind: 'opening', id: 'o-' + i, line: p.text }); });
+      ps.push(table(ctx, g));
+      var cap = o.panels.filter(function (p) { return p.caption; })[0];
+      return { panels: ps, aria: fill(ctx.manga.ui.aria, { badge: cap ? cap.caption : '', emotion: g.emotion, patience: g.patience, theirs: g.theirs, mine: g.mine }) };
+    }
     var a = build(ctx, { shot: 'large', expr: 'neutral', bg: 'bureau', shape: 'biseau-bas', caption: o.caption }, r, { kind: 'opening', id: 'o-0' });
     var bp = o.duo ? { shot: 'duo', who2: 'group', expr: o.expr, expr2: o.expr2, bg: 'trame', shape: 'droite', say: o.say }
                    : { shot: 'moyen', expr: o.expr, bg: o.expr === 'angry' ? 'vitesse' : 'trame', shape: 'droite', say: o.say };

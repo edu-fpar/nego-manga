@@ -53,6 +53,7 @@
 </div>
 <main id="main"></main>
 
+<script src="js/i18n.js"></script>
 <script src="js/puppet.js"></script>
 <script src="js/backgrounds.js"></script>
 <script src="js/engine.js"></script>
@@ -176,8 +177,8 @@
   }
 
   var G;
-  Promise.all(['data/manga.fr.json', 'data/game.fr.json'].map(function (u) { return fetch(u).then(function (r) { return r.json(); }); })).then(function (d) {
-    M = d[0]; G = d[1];
+  I18n.load(I18n.detect()).then(function (d) {
+    M = d.manga; G = d.game; document.documentElement.lang = d.lang;
     $('#defs').innerHTML = Puppet.defs();
     $('#title').textContent = M.planche.title;
     $('#lead').textContent = M.planche.lead;

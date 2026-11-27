@@ -151,8 +151,11 @@
   "alertTrap": "Piège",
   "tipName": "prof_nego",
   "chooseCoach": "Votre coach (facecam)",
-  "drama": "Bascule en style Choc quand l'émotion monte", "stream": "Habillage « stream » (ordinateur)",
-  "chat": "Chat des spectateurs"
+  "drama": "Bascule en style Choc quand l'émotion monte",
+  "stream": "Habillage « stream » (ordinateur)",
+  "chat": "Chat des spectateurs",
+  "language": "Langue",
+  "languages": { "fr": "Français", "en": "English", "es": "Español" }
  },
  "moves": {
   "anger": { "lines": [ "Ça suffit !", "Vous vous moquez de moi ?" ], "say": "shout", "desc": "Montrer sa colère." },

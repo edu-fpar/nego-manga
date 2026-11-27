@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /*
- * Nego Manga — test du réalisateur : node tools/test-director.js [parties=1000]
+ * Nego Manga — test du réalisateur : node tools/test-director.js [parties=1000] [--lang fr|en|es]
+ * Sans --lang : lance le test dans chaque langue disponible (data/manga.<l>.json).
  * 1. Contrôle statique : chaque coup et chaque réaction du fichier de règles a sa recette, et chaque recette est bien formée.
  * 2. 1000 parties aléatoires (toutes situations) : aucune exception, chaque événement atteint a une recette,
  *    chaque spec est valide, une même graine redonne exactement les mêmes cases.
@@ -9,10 +10,23 @@
 var path = require('path');
 var Engine = require(path.join(__dirname, '../js/engine.js'));
 var Director = require(path.join(__dirname, '../js/director.js'));
-var game = require(path.join(__dirname, '../data/game.fr.json'));
-var manga = require(path.join(__dirname, '../data/manga.fr.json'));
+var fs = require('fs');
+var args = process.argv.slice(2), li = args.indexOf('--lang');
+var LANG = li >= 0 ? args[li + 1] : null;
+var N = +args.filter(function (a, i) { return /^\d+$/.test(a) && (li < 0 || i !== li + 1); })[0] || 1000;
+if (!LANG) {   // une passe par langue, dans des processus séparés
+  var code = 0;
+  ['fr', 'en', 'es'].forEach(function (l) {
+    if (!fs.existsSync(path.join(__dirname, '../data/manga.' + l + '.json'))) return;
+    console.log('— ' + l.toUpperCase() + ' —');
+    var r = require('child_process').spawnSync(process.execPath, [__filename, String(N), '--lang', l], { stdio: 'inherit' });
+    if (r.status) code = r.status;
+  });
+  process.exit(code);
+}
+var game = require(path.join(__dirname, '../data/game.' + LANG + '.json'));
+var manga = require(path.join(__dirname, '../data/manga.' + LANG + '.json'));
 
-var N = +process.argv[2] || 1000;
 var errors = [];
 var fail = function (m) { if (errors.length < 30) errors.push(m); else if (errors.length === 30) errors.push('…'); };
 

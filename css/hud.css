@@ -245,3 +245,8 @@ html.stream.no-chat .chat { display: none; }
 /* bascule dramatique : un flash blanc unique */
 .drama-flash { position: fixed; inset: 0; z-index: 70; background: #fff; pointer-events: none; animation: dflash .38s forwards; }
 @keyframes dflash { from { opacity: .9; } to { opacity: 0; } }
+
+/* langues */
+.langs { display: inline-flex; gap: 4px; flex-wrap: wrap; }
+.home-langs { position: relative; margin-top: 16px; }
+.home-langs .chip { min-height: 36px; }
