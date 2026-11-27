@@ -5,7 +5,7 @@ title: Le client pressé
 situation: rush
 patience: 6
 profile: stress=2 power=2 decision=4
-concepts: H, I, E
+concepts: H, C, E
 ---
 
 # Le client pressé

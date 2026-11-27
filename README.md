@@ -1,115 +1,138 @@
-# Nego Trainer — Nego Manga
+# Nego Manga — s'entraîner à la négociation en manga interactif
 
-Manga vertical interactif pour s'entraîner à la négociation : en bas de l'histoire, l'interlocuteur attend ; vous **lancez un jeton** (Colère, Silence, Si… alors, Qui décide ?…) ; les **cases de réaction** s'ajoutent en dessous et **s'animent au fil du défilement** ; les **compteurs** bougent quand la case qui montre la conséquence passe à l'écran. Jusqu'à l'accord, au départ de l'autre ou au veto du décideur. Le **profil caché** (résistance au stress, rapport de force, pouvoir de décision) se devine comme au Mastermind et se révèle à la fin.
+[English](README.en.md) · [Español](README.es.md)
 
-Nouvelle mise en scène du moteur de la [v2 (Nego Duel)](archive/v2/README.md), dont les règles sont reprises **sans changement**.
+Un **manga vertical interactif** pour s'entraîner à la négociation. En bas de l'histoire, l'autre partie attend. Vous **lancez un jeton** (Colère, Silence, Si… alors, Qui décide ?…). Les **cases de réaction** se dessinent au fil du défilement, et les **jauges** bougent quand vous lisez la case qui montre la conséquence. Le **profil caché** de l'autre partie (résistance au stress, rapport de force, pouvoir de décision) se devine comme au Mastermind et se révèle à la fin.
 
-- Jouer : `index.html`, servi par un serveur local (UwAmp : `http://localhost/edu-fpar/nego-trainer/`, ou `python -m http.server` à la racine du dépôt).
-- Contrôle visuel : `planche.html` (personnages × expressions × styles, cadrages, fonds, objets, textes, **toutes les recettes** case par case).
-- Test : `node tools/test-director.js` (1000 parties aléatoires : chaque réaction atteinte a sa recette, aucune exception, une même graine redonne les mêmes cases).
+<p align="center">
+  <img src="visuels/fr/captures/telephone-reaction.png" alt="Une partie sur téléphone : le jeton Colère, puis la réaction en cases (GRRR!, bulle hurlée)" width="300">
+  <img src="visuels/fr/captures/ordinateur-stream.png" alt="Sur ordinateur : habillage façon stream, avec le coach en facecam, les jauges et le chat" width="520">
+</p>
 
-Aucune dépendance, aucune compilation, aucun CDN, aucune image : tout visuel est généré (SVG + CSS). Seules ressources binaires : deux polices libres (OFL) dans `fonts/`. Aucune donnée envoyée ; les réglages restent dans le navigateur (`localStorage`).
+Le jeu est **gratuit**, sans compte, sans installation et sans envoi de données. Il ne contient aucune image : tout est généré en SVG et CSS. Il est disponible en **français, anglais et espagnol**.
+
+## Ce que fait Nego Manga
+
+- **Jouer** sur téléphone (au pouce) ou sur ordinateur (habillage « stream » : coach en facecam, chat de spectateurs, alertes « Concept débloqué »). L'apprenant choisit **qui joue en face** parmi 12 personnages variés, et les répliques ne portent **aucun accord de genre**.
+- **Apprendre** : un coach nomme ce qui s'est passé après chaque coup. Des tuyaux 💡 arrivent **après trois coups ratés**. Le bilan reprend les coups joués, les concepts mis en œuvre (A à I) et le profil deviné.
+- **Scénarios en markdown** : une situation écrite (ouverture, répliques, coach, bilan) dans un fichier `.md` lisible par un enseignant, à ouvrir ou à glisser dans le jeu. → [format](docs/format-scenario.md)
+- **Liens et QR code** vers un scénario, une partie précise ou le jeu, dans la langue choisie.
+- **Export SCORM** 1.2 ou 2004 pour Moodle ou une autre plateforme : reprise de la partie en cours, « terminé » en fin de partie, note sur 100.
+- **IA** : une consigne prête à copier, une **skill** avec vérificateur, `llms.txt`. Une IA peut convertir un cas ou une situation au format du jeu. → [espace enseignant](teacher.html)
+- **Lab** : créer des recettes de cases, des personnages, des styles et des situations, avec un aperçu en direct. → [lab](lab.html)
+
+Pour lancer le jeu, ouvrez `index.html` servi par un serveur web : UwAmp (`http://localhost/edu-fpar/nego-trainer/`) ou `python -m http.server` à la racine.
 
 ## Comment jouer
 
-1. **Jouer** → choisissez la situation, **qui joue en face** (rien n'est attribué par défaut), le coach (facultatif) et le style.
-2. **Lancez un jeton** : glissez-le vers le haut sur la case de l'interlocuteur (elle s'entoure d'un halo), ou touchez-le puis « Lancer » (au clavier : Tab jusqu'au jeton, Entrée deux fois). Appui long : ce que fait le jeton.
-3. **Faites défiler** : la réaction se dessine case par case, les jauges bougent, le coach commente. La main se rouvre quand la nouvelle case « À vous » arrive au milieu de l'écran (bouton « ↓ Voir la suite » sinon).
-4. Si l'autre est sorti : bouton **Attendre**.
-5. 🕵️ : placez vos hypothèses sur le profil caché ; elles sont révélées à la fin (● exact, ◐ à 1 près, ○ faux).
-6. **Remonter = rembobiner** : les cases et les jauges reviennent à ce moment-là.
-7. Une partie se rejoue à l'identique par son lien : `#/play/<situation>/<graine>/<interlocuteur>` (ex. `#/play/angry/1234/fatou`).
+1. **Jouer** → choisissez un **scénario** de la bibliothèque (ou une situation libre), **qui joue en face**, le coach et le style.
+2. **Lancez un jeton**. Vous pouvez le glisser vers le haut sur la case de l'interlocuteur. Vous pouvez aussi le toucher puis appuyer sur « Lancer ». Au clavier, Entrée deux fois.
+3. **Faites défiler** : la réaction se dessine case par case. **Remonter rembobine** : les cases et les jauges reviennent à ce moment-là.
+4. 🕵️ : placez vos hypothèses sur le profil caché. ⚙️ : la langue, le style, les effets (`prefers-reduced-motion` est respecté), l'habillage et le chat, le partage et l'export SCORM.
 
-**HUD** : émotion de l'autre (0–5), ⏳ patience, 💪 mon rapport de force, écart entre leur offre (○) et ma demande (●).
-**Sur ordinateur** (≥ 1024 px) : habillage « stream » — bandeau LIVE, facecam du coach et jauges à gauche, chat de spectateurs à droite, alertes « Concept débloqué » / « Piège ». Les messages 💡 de `prof_nego` (indices) n'arrivent **qu'après trois coups ratés**.
-**Réglages** ⚙️ : style, effets (animations, flashs), bascule en style Choc quand l'émotion monte, habillage stream, chat. Avec `prefers-reduced-motion` ou « effets : non », tout s'affiche directement à l'état final. Pas de son dans le prototype.
+## Écrire un scénario
 
-## Architecture
+````markdown
+---
+format: nego-manga/1
+lang: fr
+title: Le fournisseur en colère
+situation: angry
+profile: random
+concepts: F, C, E
+---
 
-```
-index.html            le jeu (accueil → choix → partie → fin)
-planche.html          planche de contrôle
-css/styles.css        packs de style ([data-style="encre|webtoon|choc"]) : variables uniquement
-css/manga.css         grammaire : pantin, cases, formes, bulles, onomatopées, effets pilotés par --p
-css/hud.css           écrans, HUD, main de jetons, fiches, habillage stream
-js/engine.js          copie du moteur v2 (sans DOM)
-js/puppet.js          pantin SVG : face(personnage, expression, options) → SVG
-js/backgrounds.js     fonds, objets et formes générés (graine)
-js/director.js        SANS DOM : entrée d'historique du moteur → liste de « specs » de cases
-js/panels.js          spec → élément DOM ; setP(élément, p)
-js/scroll.js          p de chaque case visible, synchro du HUD avec la lecture
-js/hud.js             jauges, main de jetons, glisser-lancer
-js/stream.js          coach, chat, alertes, indices
-js/app.js             écrans, routage #, réglages
-data/game.fr.json     règles (copie v2)
-data/manga.fr.json    TOUT le texte : personnages, recettes, répliques, coach, chat, tuyaux, interface
-tools/test-director.js
+# Le fournisseur en colère
+> Livraison en retard, prix en hausse : votre fournisseur arrive déjà énervé.
+
+## Ouverture
+```case
+gros vitesse colère
+hurlée: "Vous avez vu vos conditions de paiement ?!"
 ```
 
-Le principe : **le réalisateur traduit, le dessinateur dessine, le défilement pilote le temps.**
-`director.js` lit une recette et produit des specs `{ shape, height, bg, shot, who, expr, side, texts:[{type, text, at}], sfx, badge, fx, hud, … }` ; `panels.js` dessine une spec ; `scroll.js` calcule `p = clamp((hauteurÉcran − haut) / (hauteurCase + 0,35 × hauteurÉcran))` et chaque élément animé lit sa propre progression dans son créneau `data-at="début durée"` (classe `fx-zoom`, `fx-pop`, `fx-wipe`, `fx-slide`, `fx-exit`, `fx-shake`, `fx-flash`). Le HUD affiche l'instantané de la dernière case « conséquence » dont le milieu a passé le milieu de l'écran.
+## Réactions
+### escalate
+- Encore une menace et je m'en vais.
 
-## Ajouter une réaction (recette)
+## Coach
+- escalate: Face à un fournisseur déjà en colère, répondre par la colère rapproche de la rupture.
 
-Dans `data/manga.fr.json`, section `recipes`, une entrée par réaction du moteur (identifiants de `game.fr.json` → `reactions`, plus les événements `cacophony`, `veto`, `deal`, `outburst`, `timeout`, `away`, `back`) :
+## Bilan
+Faites redescendre l'émotion, sachez qui décide, échangez au lieu de céder.
+````
 
-```json
-"refuse": { "tone": "bad", "coach": "Demander sans rien donner : refus.",
-  "lines": ["Non.", "Hors de question."],
-  "panels": [ { "shot": "gros", "expr": "cold", "bg": "bureau", "shape": "droite", "say": "bubble" } ] }
-```
+- **Format complet** : [français](docs/format-scenario.md) · [English](docs/format-scenario.en.md) · [español](docs/format-scenario.es.md). Les mots-clés des cases existent dans les trois langues.
+- **Bibliothèque** : `scenarios/<langue>/*.md`. Le même nom de fichier relie les trois langues. Après un ajout, lancez `node tools/build-scenarios.js`.
+- **Vérifier** : `node tools/check-scenario.js mon-scenario.md`, ou collez le texte dans l'[espace enseignant](teacher.html). Le vérificateur fait tourner le vrai moteur sur des centaines de parties.
+- **Avec une IA** : l'[espace enseignant](teacher.html) prépare la consigne (public, cas, concepts, langue). Une IA qui exécute du code peut utiliser la [skill](skill/nego-manga-scenario/SKILL.md) (archive `skill/nego-manga-scenario.skill`). Voir aussi [instructions pour une IA](docs/instructions-ia.md) et [llms.txt](llms.txt).
 
-- `tone` : `good` / `neutral` / `bad` (trois `bad` → un 💡) ; `concept` (A–I, voir `concepts`) : alerte « Concept débloqué » si le coup est réussi.
-- `lines` : variantes de réplique (tirées avec la graine), au **vouvoiement**, **sans accord de genre**.
-- `panels` (1 à 4) : `shot` = `large` `moyen` `gros` `yeux` `dos` `objet` `duo` `vide` ; `expr` = clé d'expression ou `{ "base": "angry", "mouth": "grit", "manpu": [] }` ; `bg` = `bureau` `trame` `vitesse` `eclairs` `fleurs` `couloir` `porte` `noir` `blanc` ; `shape` = `droite` `biseau-bas` `biseau-haut` `penchee` `eclat` `bande` `pleine-page` ; `say` = `bubble` `shout` `think` `whisper` (porte la réplique) ; `text` (texte propre à cette case) ; `sfx` (onomatopée) ; `caption` (récitatif) ; `prop` (`telephone` `porte` `tasse` `carnet` `montre`) ; `who` (`decider`), `who2` (`player` ou `group` pour un duo) ; `exit: true` (la silhouette sort).
-- La case jauge, la case d'action et la case table s'ajoutent toutes seules.
-- Vérifier : `node tools/test-director.js`, puis la section « Recettes » de `planche.html`.
+## Liens
 
-Le chat (`stream.react`), les pièges (`stream.traps`) et les tuyaux (`stream.tips`, par réaction ratée ou par condition sur le profil, même syntaxe que les règles) se règlent au même endroit.
-
-## Ajouter un personnage
-
-Une ligne dans `data/manga.fr.json` → `characters` :
-
-```json
-{ "id": "lina", "name": "Lina Okafor", "desc": "33 ans, logisticienne", "hair": "curly",
-  "skin": "#6b4423", "hairColor": "#1a1a1a", "shirt": "#2a9d8f", "glasses": "round" }
-```
-
-Coupes : `spiky` `short` `swept` `bob` `bun` `long` `hijab` `turban` `bald` `afro` `curly`. Options : `glasses` (`rect` `round` `tinted`), `beard` (`short` `full`), `freckles`, `hearingAid`, `earrings`, `wrinkles`, `chair` (fauteuil, plan large), `cane` (canne blanche, plan large). Les teintes du style « Encre » sont calculées depuis les couleurs (ou forcées par `skinBW` / `hairBW`). Contrôler sur `planche.html?who=lina`. Faire relire le répertoire par des personnes concernées avant diffusion.
-
-## Ajouter un style
-
-Dans `css/styles.css`, copier un bloc `[data-style="…"]`, changer les valeurs (papier, encre, épaisseur du trait, iris, accent, fonds, onomatopées, bulles, polices, interface) et la ligne `[data-style="…"] .chr` (couleurs du personnage ou teintes encre) ; puis ajouter `{ "id", "label", "desc" }` dans `styles` de `manga.fr.json`. Rien d'autre à toucher : le pantin, les cases, le HUD et l'habillage lisent ces variables. Contrôler sur `planche.html?style=…`.
-
-## Documents de conception
-
-Dans [docs/conception/](docs/conception/). Ils ont été écrits quand le jeu vivait dans `v3/` : leurs chemins (`v3/…`, `v2/…`, `SPECS.md`) renvoient à l’ancienne organisation, aujourd’hui `./`, `archive/v2/` et `archive/v1/SPECS.md`.
-
-| Fichier | Contenu |
+| Lien | Ouvre |
 |---|---|
-| [00-VISION.md](docs/conception/00-VISION.md) | concept, qualité visuelle atteignable, choix, risques |
-| [01-PROMPT-PROTOTYPE.md](docs/conception/01-PROMPT-PROTOTYPE.md) | le prompt de construction (5 étapes avec validations) |
-| [02-DIRECTION-ARTISTIQUE.md](docs/conception/02-DIRECTION-ARTISTIQUE.md) | bible visuelle |
-| [03-INTERFACE-JEU.md](docs/conception/03-INTERFACE-JEU.md) | HUD mobile, main de jetons, habillage stream |
-| [04-RECETTES-CASES.md](docs/conception/04-RECETTES-CASES.md) | réactions → cases (source de `recipes`) |
-| [05-PERSONNAGES.md](docs/conception/05-PERSONNAGES.md) | répertoire et paramètres du pantin |
-| [06-FORMAT-SCRIPT-PHASE2.md](docs/conception/06-FORMAT-SCRIPT-PHASE2.md) | plus tard : scénarios en markdown |
-| [07-VALIDATIONS.md](docs/conception/07-VALIDATIONS.md) | grille de validation |
-| [apercu-styles.html](docs/conception/apercu-styles.html) | planche de calibrage d'origine |
+| `?lang=fr\|en\|es` | la langue |
+| `?scenario=angry-supplier` | un scénario de la bibliothèque |
+| `?md=<adresse d'un .md>` | un fichier en ligne |
+| `?z=<texte compressé>` | un fichier ouvert ou déposé : le texte voyage dans le lien (bouton Partager) |
+| `#/play/<situation>/<graine>/<personnage>` | **la même partie**, à l'identique |
+| `?style=encre\|webtoon\|choc` | un style, sans l'enregistrer |
 
-### Écarts assumés par rapport aux documents
+Le bouton **🔗 Partager** propose ces liens dans la langue de votre choix, avec un bouton pour copier et un **QR code** à télécharger en SVG. Le QR code est fait par `vendor/qrcode.js` (Kazuhiko Arase, licence MIT).
 
-- Lignes du coach et badges de réaction reformulés **sans accord de genre** (les badges v2 « Vexé », « Méfiant »… sont remplacés dans `manga.fr.json` → `badges`, le fichier de règles reste celui de la v2).
-- Le coach parle quand la case conséquence est lue (pas au lancer), pour garder le suspense.
-- Le lien de partie inclut l'interlocuteur.
-- Les sourcils « colère » / « inquiet » de l'aperçu étaient inversés ; corrigé dans le pantin.
+## Export SCORM
+
+Dans le jeu : ⚙️ → « Exporter en SCORM », ou le bouton 📦 de l'écran de choix. En ligne de commande : `node tools/export-scorm.js --scenario scenarios/fr/angry-supplier.md --version 1.2`.
+
+Le paquet contient le jeu complet, le scénario (ou la situation) et la langue. La partie en cours est mémorisée et reprise. Le statut passe à « terminé » en fin de partie. La note sur 100 se compose ainsi : **40** pour l'accord obtenu, **30** pour le profil deviné (● = 1, ◐ = ½), **30** pour les concepts mis en œuvre.
+
+## Lab des gabarits
+
+[`lab.html`](lab.html) contient quatre éditeurs avec aperçu en direct, qui utilisent le même code que le jeu :
+
+- **Recettes de cases** : la mise en scène d'une réaction (cadrage, expression, fond, forme, texte, onomatopée).
+- **Personnages** : coupe, couleurs, accessoires. On voit les 11 expressions et les 3 styles.
+- **Styles** : toutes les variables CSS d'un pack. La planche d'exemple se recolore en direct.
+- **Situations** : valeurs de départ et cases d'ouverture.
+
+« Enregistrer » garde le gabarit dans le navigateur, et le jeu s'en sert aussitôt. « Exporter » produit du JSON, du CSS ou un bloc de scénario à partager.
+
+<p align="center"><img src="visuels/fr/captures/lab.png" alt="Le lab : formulaire d'une recette de cases et aperçu en direct" width="640"></p>
+
+## Pour développer
+
+```
+index.html · planche.html · teacher.html · lab.html
+css/styles.css     packs de style (variables)        css/manga.css   pantin, cases, bulles, effets
+css/hud.css        écrans, HUD, main, partage, stream
+js/engine.js       moteur (règles, sans DOM)          js/director.js  événement → specs de cases (sans DOM)
+js/puppet.js       pantin SVG                          js/backgrounds.js fonds, objets, formes
+js/panels.js       spec → DOM                          js/scroll.js    le défilement pilote le temps
+js/hud.js · js/stream.js · js/app.js                   js/i18n.js      langues
+js/scenario.js     scénarios markdown                  js/checker.js   vérification (navigateur et Node)
+js/share.js        liens, QR                           js/scorm.js · js/scorm-runtime.js   SCORM
+js/custom.js · js/lab.js   gabarits du lab
+data/{game,manga}.{fr,en,es}.json   règles et TOUT le texte
+scenarios/<langue>/*.md · skill/ · docs/ · tools/ · visuels/ · vendor/ · fonts/ (Bangers, Comic Neue : OFL)
+```
+
+| Commande | Vérifie ou produit |
+|---|---|
+| `node tools/test-director.js` | 1000 parties par langue : chaque réaction a sa recette, relecture identique |
+| `node tools/i18n-check.js` | mêmes clés, règles et variables en FR, EN et ES |
+| `node tools/check-scenario.js f.md` | un scénario |
+| `node tools/build-scenarios.js` | `scenarios/index.json` |
+| `node tools/build-skill.js` | la skill et son archive `.skill` |
+| `node tools/export-scorm.js` | un paquet SCORM |
+| `node tools/screenshots.js` | les captures et visuels de `visuels/<langue>/` ([catalogue](visuels/README.md)) |
+
+Pour **ajouter une réaction, un personnage ou un style** à la main : `data/manga.<langue>.json` (`recipes`, `characters`, `styles`) et `css/styles.css`, dans les trois langues. Lancez ensuite `node tools/i18n-check.js`. Le lab produit ces mêmes blocs. Le principe : *le réalisateur traduit, le dessinateur dessine, le défilement pilote le temps*. Les documents de conception sont dans [docs/conception/](docs/conception/).
 
 ## Archives
 
 Les versions précédentes restent jouables, dans [archive/](archive/README.md) :
 
-- [v1](archive/v1/README.md) : réglette ancre / plancher et dialogue en messagerie, contenu JSON, page enseignant, cahier des charges ([SPECS.md](archive/v1/SPECS.md)).
-- [v2](archive/v2/README.md) : « Nego Duel », plateau à profil caché façon Mastermind ; son moteur est celui du jeu actuel.
+- [v1](archive/v1/README.md) : réglette et dialogue en messagerie.
+- [v2](archive/v2/README.md) : « Nego Duel ». Son moteur est celui de Nego Manga.
 
 Auteur : François Parlant.

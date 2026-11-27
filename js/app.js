@@ -31,7 +31,9 @@
     }
     html.dataset.style = h ? 'choc' : S.style;
   }
+  var URL_STYLE = (new URLSearchParams(location.search).get('style') || '').replace(/[^\w-]/g, '');   // ?style=… (liens, captures) : sans l'enregistrer
   function applySettings() {
+    if (URL_STYLE) { S.style = URL_STYLE; URL_STYLE = ''; }
     html.dataset.style = hot ? 'choc' : S.style;
     html.classList.toggle('no-fx', !S.fx || reduced());
     if (root.Scroll) root.Scroll.setStill(!S.fx || reduced());

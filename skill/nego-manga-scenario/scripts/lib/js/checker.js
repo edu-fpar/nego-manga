@@ -79,6 +79,10 @@
         }
         summary = N + ' parties : ' + Math.round(st.won / N * 100) + ' % d\'accords au hasard, ' + Object.keys(reached).length + ' réactions atteintes';
         Object.keys(sc.recipes).forEach(function (id) { if (!reached[id]) warnings.push('réaction « ' + id + ' » jamais atteinte dans cette situation (au hasard)'); });
+      (sc.concepts || []).forEach(function (c) {
+        var ok = Object.keys(reached).some(function (id) { var r = M.recipes[id]; return r && r.tone === 'good' && r.concept === c; });
+        if (!ok && M.concepts[c]) warnings.push('concept visé « ' + c + ' » jamais mis en œuvre dans ces parties : vérifiez qu’il est atteignable avec ce profil');
+      });
       } catch (ex) { errors.push('partie jouée : ' + ex.message); }
     }
     return { scenario: sc, errors: errors, warnings: warnings, summary: summary };
