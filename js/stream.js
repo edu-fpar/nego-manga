@@ -1,7 +1,7 @@
 /*!
  * Nego Manga — habillage « stream » : bandeau LIVE, facecam du coach, chat de spectateurs fictifs, alertes.
  * Ordinateur (≥ 1024 px) : colonnes autour du manga. Mobile : petite bulle du coach et quelques messages éphémères.
- * Les 💡 « tuyaux » (indices) n'arrivent qu'après trois coups ratés (règle de SPECS.md).
+ * Les 💡 « tuyaux » (indices) n'arrivent qu'après trois coups ratés (règle du cahier des charges, archive/v1/SPECS.md).
  * Tout le texte vient de data/manga.fr.json (ui, stream) ; le tirage des messages suit la graine de la partie.
  */
 (function (root) {

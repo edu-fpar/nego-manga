@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Nego Manga — test du réalisateur : node v3/tools/test-director.js [parties=1000]
+ * Nego Manga — test du réalisateur : node tools/test-director.js [parties=1000]
  * 1. Contrôle statique : chaque coup et chaque réaction du fichier de règles a sa recette, et chaque recette est bien formée.
  * 2. 1000 parties aléatoires (toutes situations) : aucune exception, chaque événement atteint a une recette,
  *    chaque spec est valide, une même graine redonne exactement les mêmes cases.

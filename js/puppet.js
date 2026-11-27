@@ -3,7 +3,7 @@
  * face(character, expression, options) → chaîne SVG (viewBox 200 × 222, calques de l'arrière vers l'avant).
  * Le pantin n'utilise que des classes (.skin, .hair, .shirt, .ink, .line, .thin, .iris, .acc…) :
  * les couleurs viennent des packs de style (css/styles.css). Changer de style ne régénère rien.
- * Repris et généralisé de v3/apercu-styles.html.
+ * Repris et généralisé de docs/conception/apercu-styles.html.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
