@@ -292,7 +292,7 @@
       '<div class="setrow"><span>' + esc(u.style) + '</span><div>' + sty + '</div></div>' +
       '<div class="setrow"><span>' + esc(u.effects) + '</span><div><button type="button" class="chip" data-fx="1" aria-pressed="' + S.fx + '">' + esc(u.on) + '</button><button type="button" class="chip" data-fx="0" aria-pressed="' + !S.fx + '">' + esc(u.off) + '</button></div></div>' +
       toggle(u.drama, 'drama') + toggle(u.stream, 'stream') + toggle(u.chat, 'chat') +
-      '<div class="setrow"><button type="button" class="chip" data-act="share">🔗 ' + esc(u.share) + '</button><button type="button" class="chip" data-act="scorm">📦 ' + esc(u.scormExport) + '</button><a class="chip" href="teacher.html?lang=' + LANG + '">🎓 ' + esc(u.teacherLink) + '</a><a href="#/" class="chip">' + esc(u.quit) + '</a></div>', function (e) {
+      '<div class="setrow"><button type="button" class="chip" data-act="share">🔗 ' + esc(u.share) + '</button><button type="button" class="chip" data-act="scorm">📦 ' + esc(u.scormExport) + '</button><a class="chip" href="teacher.html?lang=' + LANG + '">🎓 ' + esc(u.teacherLink) + '</a><a class="chip" href="lab.html?lang=' + LANG + '">🧪 ' + esc(u.labLink) + '</a><a href="#/" class="chip">' + esc(u.quit) + '</a></div>', function (e) {
       var b = e.target.closest('button,a'); if (!b || b.dataset.act === 'share' || b.dataset.act === 'scorm' || b.dataset.lang) return;
       if (b.dataset.stylePick) S.style = b.dataset.stylePick;
       if (b.dataset.fx) S.fx = b.dataset.fx === '1';
@@ -456,7 +456,9 @@
   LANG = root.I18n.detect();
   if (EMB && !new URLSearchParams(location.search).get('lang') && root.I18n.norm(EMB.lang)) LANG = EMB.lang;
   root.I18n.load(LANG).then(function (d) {
-    G = G0 = d.game; M = M0 = d.manga;
+    var cu = root.Custom ? root.Custom.apply(d.game, d.manga) : d;   // gabarits personnels du lab (lab.html)
+    G = G0 = cu.game; M = M0 = cu.manga;
+    if (root.Custom) root.Custom.injectCss();
     html.lang = LANG;
     load();
     doc.title = M.title;

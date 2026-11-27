@@ -54,6 +54,7 @@
 <main id="main"></main>
 
 <script src="js/i18n.js"></script>
+<script src="js/custom.js"></script>
 <script src="js/puppet.js"></script>
 <script src="js/backgrounds.js"></script>
 <script src="js/engine.js"></script>
@@ -178,7 +179,7 @@
 
   var G;
   I18n.load(I18n.detect()).then(function (d) {
-    M = d.manga; G = d.game; document.documentElement.lang = d.lang;
+    var cu = Custom.apply(d.game, d.manga); M = cu.manga; G = cu.game; Custom.injectCss(); document.documentElement.lang = d.lang;
     $('#defs').innerHTML = Puppet.defs();
     $('#title').textContent = M.planche.title;
     $('#lead').textContent = M.planche.lead;

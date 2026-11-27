@@ -89,7 +89,7 @@
       '<h2>' + esc(t.refTitle) + '</h2><div class="box"><ul class="refs">' +
       '<li><a href="docs/format-scenario' + (LANG === 'fr' ? '' : '.' + LANG) + '.md">' + esc(t.refFormat) + '</a></li>' +
       '<li><a href="index.html?lang=' + LANG + '#/choose">' + esc(t.refLib) + '</a> — ' + data.lib.filter(function (x) { return x.lang === LANG; }).map(function (x) { return '<a href="' + esc(x.file) + '">' + esc(x.title) + '</a>'; }).join(' · ') + '</li>' +
-      '<li>' + esc(t.refScorm) + '</li></ul></div>';
+      '<li>' + esc(t.refScorm) + '</li><li><a href="lab.html?lang=' + LANG + '">🧪 ' + esc(u.labLink) + '</a></li></ul></div>';
     ['#f-public', '#f-case', '#f-lang', '#f-profile'].forEach(function (s) { $(s).addEventListener('input', refreshPrompt); });
     document.querySelectorAll('.concepts input').forEach(function (i) { i.addEventListener('change', refreshPrompt); });
     refreshPrompt();

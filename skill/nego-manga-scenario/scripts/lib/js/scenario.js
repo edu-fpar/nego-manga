@@ -47,10 +47,10 @@
     lines.forEach(function (raw) {
       var line = raw.trim();
       if (!line || /^#|^\/\//.test(line)) return;
-      var m = line.match(/^([^\s:"«“]+)\s*:\s*(.+)$/);
-      if (m && TEXTS[strip(m[1])]) {               // type: "texte"
+      var m = line.match(/^([^\s:"«“]+)\s*:\s*(.*)$/);
+      if (m && TEXTS[strip(m[1])]) {               // type: "texte"  (sans texte : la case porte une des répliques de la liste)
         var type = TEXTS[strip(m[1])], txt = unquote(m[2]);
-        if (type === 'caption') p.caption = txt; else texts.push({ say: type, text: txt });
+        if (type === 'caption') { if (txt) p.caption = txt; } else texts.push({ say: type, text: txt || null });
         return;
       }
       // ligne de mots-clés : ordre libre, + attributs clé:valeur
@@ -81,7 +81,7 @@
         errors.push(where + ' : mot inconnu « ' + t + ' »');
       });
     });
-    if (texts.length) { p.say = texts[0].say; p.text = texts[0].text; }
+    if (texts.length) { p.say = texts[0].say; if (texts[0].text) p.text = texts[0].text; }
     if (texts.length > 1) warnings.push(where + ' : une seule réplique par case (les suivantes sont ignorées)');
     if (!p.shot) p.shot = p.prop ? 'objet' : 'moyen';
     if (!p.bg) p.bg = p.shot === 'objet' ? 'blanc' : 'bureau';

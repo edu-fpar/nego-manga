@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" data-style="encre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nego Manga — lab</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/manga.css">
+<link rel="stylesheet" href="css/hud.css">
+<style>
+  /* lab : formulaire à gauche, aperçu à droite */
+  body { background: var(--page); }
+  #lab { max-width: 1240px; margin: 0 auto; padding: 16px 18px 60px; }
+  .t-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .t-top a { color: inherit; font-weight: 700; }
+  h1 { font: 400 38px/1 var(--font-sfx); letter-spacing: 1px; margin: 12px 0 4px; }
+  h3 { font: 800 12px system-ui; text-transform: uppercase; letter-spacing: .8px; margin: 14px 0 6px; opacity: .8; }
+  .lead { margin: 0 0 12px; }
+  #ltabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  #ltabs .chip[aria-selected="true"] { background: var(--accent); color: var(--badge-ink); }
+  .lgrid { display: grid; grid-template-columns: minmax(0, 1fr) 410px; gap: 18px; align-items: start; }
+  @media (max-width: 900px) { .lgrid { grid-template-columns: 1fr; } }
+  .lcol { background: var(--ui-bg); color: var(--ui-ink); border: 3px solid var(--ui-line); border-radius: 14px; padding: 12px 14px; box-shadow: 4px 4px 0 var(--ui-line); }
+  .lpv { position: sticky; top: 10px; }
+  #lpreview { background: var(--page); border-radius: 8px; overflow: hidden; max-height: 78vh; overflow-y: auto; }
+  #lpreview .strip { width: 100%; }
+  .lf { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 700; margin: 6px 0; flex: 1 1 140px; }
+  .lf input[type=text], .lf input[type=number], .lf select, .lf textarea { font: 13px/1.35 system-ui, sans-serif; padding: 6px 8px; border: 2px solid var(--ui-line); border-radius: 8px; background: var(--ui-soft); color: var(--ui-ink); width: 100%; }
+  .lf input[type=color] { width: 100%; height: 34px; border: 2px solid var(--ui-line); border-radius: 8px; padding: 0; }
+  .lrow { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+  .lpanel { border: 2px dashed var(--ui-line); border-radius: 10px; margin: 8px 0; padding: 6px 10px; }
+  .lpanel legend { font-weight: 800; }
+  .lpanel legend button { margin-left: 4px; min-width: 28px; border: 1.5px solid var(--ui-line); border-radius: 6px; background: var(--ui-bg); }
+  .lflags { font-size: 12px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+  .lhelp { font-size: 13px; opacity: .85; margin: 0 0 6px; }
+  .lvars { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 4px 12px; }
+  .lvar { display: grid; grid-template-columns: 120px 34px 1fr; gap: 6px; align-items: center; font-size: 12px; }
+  .lvar code { font-size: 11px; overflow: hidden; text-overflow: ellipsis; }
+  .lvar input[type=color] { width: 34px; height: 26px; padding: 0; border: 1px solid var(--ui-line); }
+  .lvar input[type=text] { font: 11px ui-monospace, monospace; padding: 3px 5px; border: 1.5px solid var(--ui-line); border-radius: 6px; background: var(--ui-soft); color: var(--ui-ink); }
+  .nocolor { width: 34px; height: 26px; background: repeating-linear-gradient(45deg, #ccc 0 4px, #fff 4px 8px); border: 1px solid var(--ui-line); }
+  #lactions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+  #lmsg { flex-basis: 100%; margin: 4px 0 0; font-size: 13px; font-weight: 700; }
+  .lout { flex-basis: 100%; font: 12px ui-monospace, monospace; border: 2px solid var(--ui-line); border-radius: 8px; padding: 8px; background: var(--ui-soft); color: var(--ui-ink); }
+  .lcells { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; }
+  .lcell { position: relative; margin: 0; width: 110px; height: 140px; background: var(--bg-a); border: 2px solid var(--panel-gap); overflow: hidden; }
+  .lcell.wide { width: 230px; }
+  .lcell > .bg, .lcell > .chr { position: absolute; inset: 0 0 15px 0; width: 100%; height: calc(100% - 15px); }
+  .lcell figcaption { position: absolute; left: 0; right: 0; bottom: 0; font: 600 10px system-ui; text-align: center; background: rgba(0,0,0,.75); color: #fff; }
+  #lmine ul { list-style: none; padding: 0; margin: 0; } #lmine li { margin: 4px 0; }
+  .lerr { color: #e10600; padding: 10px; }
+</style>
+</head>
+<body>
+<div id="defs"></div>
+<main id="lab">
+  <div id="lhead"></div>
+  <div id="ltabs" role="tablist"></div>
+  <div class="lgrid">
+    <section class="lcol"><div id="lform"></div><div id="lactions"></div></section>
+    <aside class="lcol lpv"><h3 id="lpvtitle"></h3><div id="lpvctl"></div><div id="lpreview" class="strip-host"></div><div id="lmine"></div></aside>
+  </div>
+</main>
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/scenario.js"></script>
+<script src="js/puppet.js"></script>
+<script src="js/backgrounds.js"></script>
+<script src="js/director.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/custom.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>

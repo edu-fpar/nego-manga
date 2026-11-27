@@ -92,7 +92,7 @@ Réactions possibles : `escalate tense absorb leaveReturn walkout relax relief f
 
 ## Les blocs `case`
 
-Une ligne de **mots-clés dans n'importe quel ordre**, puis au plus **une réplique** `type: "texte"`.
+Une ligne de **mots-clés dans n'importe quel ordre**, puis au plus **une réplique** `type: "texte"`. Écrite **sans texte** (`hurlée:`), la case porte une des répliques de la liste `- …` de la réaction.
 
 | Quoi | Français | English | Español |
 |---|---|---|---|

@@ -1,6 +1,7 @@
 /* Nego Manga — interface de jeu : écrans, HUD mobile, main de jetons, fiches. Suit le pack de style (variables). */
 * { box-sizing: border-box; }
 html { background: var(--page); color: var(--caption-ink); -webkit-text-size-adjust: 100%; }
+:root { --ui-bg: #fff; --ui-ink: #16131f; --ui-line: #16131f; --ui-soft: #f1efe9; }   /* défaut, aussi pour les styles du lab */
 [data-style="encre"], [data-style="webtoon"] { --ui-bg: #fff; --ui-ink: #16131f; --ui-line: #16131f; --ui-soft: #f1efe9; }
 [data-style="webtoon"] { --ui-line: #6a4cff; --ui-soft: #f3eeff; }
 [data-style="choc"] { --ui-bg: #111; --ui-ink: #fff; --ui-line: #ffd400; --ui-soft: #222; }
@@ -281,4 +282,4 @@ html.stream.no-chat .chat { display: none; }
 html.embed [data-act="share"], html.embed [data-act="scorm"], html.embed a[href="#/"], html.embed .back { display: none !important; }
 
 .home-teacher { position: relative; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--caption-ink); background: var(--caption-bg); padding: 4px 10px; border: 2px solid var(--ink); text-decoration: none; }
-html.embed a[href^="teacher.html"] { display: none !important; }
+html.embed a[href^="teacher.html"], html.embed a[href^="lab.html"] { display: none !important; }

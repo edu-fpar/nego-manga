@@ -92,7 +92,7 @@ Reacciones posibles: `escalate tense absorb leaveReturn walkout relax relief fil
 
 ## Los bloques `case`
 
-Una línea de **palabras clave en cualquier orden** y después, como mucho, **una frase** `tipo: "texto"`.
+Una línea de **palabras clave en cualquier orden** y después, como mucho, **una frase** `tipo: "texto"`. Escrita **sin texto** (`grito:`), la viñeta lleva una de las réplicas `- …` de la reacción.
 
 | Qué | Français | English | Español |
 |---|---|---|---|

@@ -92,7 +92,7 @@ Possible reactions: `escalate tense absorb leaveReturn walkout relax relief fill
 
 ## `case` blocks
 
-One line of **keywords in any order**, then at most **one line of text** `type: "text"`.
+One line of **keywords in any order**, then at most **one line of text** `type: "text"`. Written **without text** (`shout:`), the panel carries one of the reaction's `- …` lines.
 
 | What | Français | English | Español |
 |---|---|---|---|
