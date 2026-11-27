@@ -183,5 +183,5 @@
     }).join('');
   }
 
-  root.Hud = { init: init, show: show, setHand: setHand, reset: reset, profileSheet: profileSheet, current: function () { return shown; } };
+  root.Hud = { setData: function (g, m) { G = g; M = m; buildHud(); }, init: init, show: show, setHand: setHand, reset: reset, profileSheet: profileSheet, current: function () { return shown; } };
 })(typeof self !== 'undefined' ? self : this);

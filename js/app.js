@@ -1,6 +1,7 @@
 /*!
  * Nego Manga — écrans (accueil → choix → partie → fin), routage par #, réglages.
  * Routes : #/  ·  #/choose[/<situation>]  ·  #/play/<situation>/<graine>[/<interlocuteur>]
+ * Scénarios : ?scenario=<id> (bibliothèque scenarios/index.json), ?md=<adresse d'un .md>, ?z=<texte compressé>, ou fichier ouvert / déposé.
  * Langue : ?lang=fr|en|es (js/i18n.js). Changer de langue recharge la page et rejoue les coups de la partie en cours.
  */
 (function (root) {
@@ -9,6 +10,7 @@
   var E = root.DuelEngine, D = root.Director, P = root.Panels, B = root.Backgrounds, PU = root.Puppet;
   var pending = [];
   var LANG = 'fr', RESUME = 'nego-manga.resume';
+  var G0, M0, SC = null, LIB = [];   // données de base, scénario actif, bibliothèque
   var G, M, S = { style: 'encre', fx: true, who: null, coach: null, stream: true, chat: true, drama: true }, game = null, ctx = null, log = [], busy = false, waitFor = null, coachTimer = 0;
   var KEY = 'nego-manga-v3';
 
@@ -58,6 +60,15 @@
     if (sit) pick.sit = sit;
     if (pick.who == null) pick.who = null; // rien par défaut : l'apprenant choisit
     var u = M.ui;
+    if (!SC && pick.sit === 'scenario') pick.sit = 'angry';
+    var libHtml = '<h2>' + esc(u.scenarios) + '</h2><p class="help">' + esc(u.scenariosHelp) + '</p>';
+    if (SC) libHtml += '<div class="sc-active"><b>📖 ' + esc(SC.sc.title) + '</b>' + (SC.sc.description ? '<p>' + esc(SC.sc.description) + '</p>' : '') +
+      '<button type="button" class="chip" data-act="leave">✕ ' + esc(u.leaveScenario) + '</button></div>';
+    if (scenarioErrors) libHtml += '<div class="sc-errors"><b>' + esc(u.scenarioErrors) + '</b><ul>' + scenarioErrors.slice(0, 8).map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
+    libHtml += '<div class="grid lib">' + LIB.filter(function (x) { return x.lang === LANG; }).map(function (x) {
+      return '<a class="card scen" href="?scenario=' + encodeURIComponent(x.id) + '&lang=' + LANG + '#/choose/scenario" aria-current="' + !!(SC && SC.id === x.id) + '"><b>' + esc(x.title) + '</b><small>' + esc(x.description) + '</small></a>';
+    }).join('') + '</div>' +
+      '<div class="openfile"><label class="chip">📂 ' + esc(u.openFile) + '<input type="file" accept=".md,.markdown,.txt,text/markdown" hidden id="mdfile"></label><small>' + esc(u.dropHint) + '</small><button type="button" class="chip" data-act="share">🔗 ' + esc(u.share) + '</button><button type="button" class="chip" data-act="scorm">📦 SCORM</button></div>';
     var sits = G.situations.map(function (s) {
       return '<button type="button" class="card sit" data-sit="' + s.id + '" aria-pressed="' + (pick.sit === s.id) + '"><span class="emo">' + s.emoji + '</span>' + esc(s.label) + '</button>';
     }).join('');
@@ -72,7 +83,8 @@
     }).join('');
     $('#choose').innerHTML =
       '<a class="back" href="#/">← ' + esc(u.back) + '</a>' +
-      '<h2>' + esc(u.chooseSituation) + '</h2><div class="grid sits">' + sits + '</div>' +
+      libHtml +
+      '<h2>' + esc(SC ? u.freePlay : u.chooseSituation) + '</h2><div class="grid sits">' + sits + '</div>' +
       '<h2>' + esc(u.chooseWho) + '</h2><p class="help">' + esc(u.chooseWhoHelp) + '</p><div class="grid cast">' + cast + '</div>' +
       '<h2>' + esc(u.chooseCoach) + '</h2><div class="grid coaches">' + M.characters.map(function (c) {
         return '<button type="button" class="card coach" data-coach="' + c.id + '" aria-pressed="' + (S.coach === c.id) + '" title="' + esc(c.name) + '"><span class="face">' + PU.face(c, 'happy', { label: '', headset: true }) + '</span><small>' + esc(c.name.split(' ')[0]) + '</small></button>';
@@ -81,20 +93,24 @@
       '<div class="go"><button type="button" class="big-btn" id="start"' + (pick.who ? '' : ' disabled') + '>' + esc(u.start) + ' ▶</button></div>';
     $('#choose').onclick = function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.sit) pick.sit = b.dataset.sit;
+      if (b.dataset.act === 'leave') { deactivate(); scenarioErrors = null; history.replaceState(null, '', location.pathname + '?lang=' + LANG + '#/choose'); choose(); return; }
+      if (b.dataset.sit) { if (b.dataset.sit !== 'scenario' && SC) { deactivate(); history.replaceState(null, '', location.pathname + '?lang=' + LANG + '#/choose'); } pick.sit = b.dataset.sit; }
       if (b.dataset.who) pick.who = b.dataset.who;
       if (b.dataset.coach) { S.coach = S.coach === b.dataset.coach ? null : b.dataset.coach; save(); }
       if (b.dataset.pick) { S.style = b.dataset.pick; save(); applySettings(); }
       if (b.id === 'start') { S.who = pick.who; save(); location.hash = '#/play/' + pick.sit + '/' + (1 + Math.floor(Math.random() * 99999)) + '/' + pick.who; return; }
       var y = root.scrollY; choose(); root.scrollTo(0, y);
     };
+    var fi = $('#mdfile'); if (fi) fi.onchange = function () { readFile(fi.files[0]); };
   }
 
   // ---------- partie ----------
   function start(sit, seed, who, moves) {
     screen('play');
     root.scrollTo(0, 0);
+    if (sit === 'scenario' && !SC) { choose(); return; }
     game = E.newGame(G, sit, seed);
+    if (sit === 'scenario' && SC.sc.profile) Object.keys(SC.sc.profile).forEach(function (k) { game.profile[k] = SC.sc.profile[k]; });
     ctx = { game: G, manga: M, who: who, seed: seed };
     log = []; busy = false; waitFor = null; pending = [];
     $('#strip').innerHTML = '';
@@ -177,8 +193,10 @@
     say(out.aria);
     // le coach parle quand la case qui montre la conséquence passe le milieu de l'écran (pas avant : suspense)
     var first = els.filter(function (el) { return el._hud; })[0]; if (first) { first._coach = out; pending.push(first); }
+    scormSave();
     if (out.ended) {
       root.Hud.setHand({ g: game, ended: true, locked: false });
+      scormEnd();
       recap();
       busy = false;
     } else {
@@ -224,6 +242,10 @@
     var seen = {};
     log.forEach(function (l) { if (l.concept) seen[l.concept] = true; });
     var concepts = Object.keys(seen).sort().map(function (k) { return '<li><b>' + k + '</b> ' + esc(M.concepts[k]) + '</li>'; }).join('') || '<li>' + esc(u.recapNoConcept) + '</li>';
+    var inSc = SC && game.situation === 'scenario';
+    var target = inSc && SC.sc.concepts ? '<h3>' + esc(u.conceptsTarget) + '</h3><ul class="targets">' + SC.sc.concepts.map(function (k) {
+      return '<li class="' + (seen[k] ? 'hit' : 'miss') + '">' + (seen[k] ? '✓' : '○') + ' <b>' + k + '</b> ' + esc(M.concepts[k] || '') + '</li>'; }).join('') + '</ul>' : '';
+    var debrief = inSc && SC.sc.debrief ? '<h3>' + esc(u.recapDebrief) + '</h3><div class="debrief">' + mdInline(SC.sc.debrief) + '</div>' : '';
     var pegs = E.pegs(G, game), sym = { exact: '●', near: '◐', miss: '○', none: '–' };
     var prof = G.dims.map(function (d) {
       return '<tr><th>' + esc(d.label) + '</th><td>' + (game.guess[d.id] || '–') + '</td><td>' + game.profile[d.id] + '</td><td class="peg ' + pegs[d.id] + '">' + sym[pegs[d.id]] + '</td></tr>';
@@ -232,9 +254,9 @@
     box.className = 'recap';
     box.innerHTML = '<h2>' + esc(won ? u.recapWon : u.recapLost) + '</h2>' +
       '<h3>' + esc(u.recapMoves) + '</h3><ol>' + moves + '</ol>' +
-      '<h3>' + esc(u.recapConcepts) + '</h3><ul>' + concepts + '</ul>' +
+      '<h3>' + esc(u.recapConcepts) + '</h3><ul>' + concepts + '</ul>' + target + debrief +
       '<h3>' + esc(u.recapProfile) + '</h3><table><tr><th></th><td>' + esc(u.recapGuess) + '</td><td>' + esc(u.recapReal) + '</td><td></td></tr>' + prof + '</table><p class="legend">' + esc(u.pegsLegend) + '</p>' +
-      '<div class="actions"><button type="button" class="big-btn" data-act="replay">↺ ' + esc(u.replay) + '</button><a class="big-btn ghost" href="#/choose">' + esc(u.newGame) + '</a></div>';
+      '<div class="actions"><button type="button" class="big-btn" data-act="replay">↺ ' + esc(u.replay) + '</button><a class="big-btn ghost" href="#/choose">' + esc(u.newGame) + '</a><button type="button" class="big-btn ghost" data-act="share">🔗 ' + esc(u.share) + '</button></div>';
     box.onclick = function (e) { var b = e.target.closest('[data-act="replay"]'); if (b) start(game.situation, game.seed, ctx.who); };
     $('#strip').appendChild(box);
   }
@@ -270,8 +292,8 @@
       '<div class="setrow"><span>' + esc(u.style) + '</span><div>' + sty + '</div></div>' +
       '<div class="setrow"><span>' + esc(u.effects) + '</span><div><button type="button" class="chip" data-fx="1" aria-pressed="' + S.fx + '">' + esc(u.on) + '</button><button type="button" class="chip" data-fx="0" aria-pressed="' + !S.fx + '">' + esc(u.off) + '</button></div></div>' +
       toggle(u.drama, 'drama') + toggle(u.stream, 'stream') + toggle(u.chat, 'chat') +
-      '<div class="setrow"><a href="#/" class="chip">' + esc(u.quit) + '</a></div>', function (e) {
-      var b = e.target.closest('button,a'); if (!b) return;
+      '<div class="setrow"><button type="button" class="chip" data-act="share">🔗 ' + esc(u.share) + '</button><button type="button" class="chip" data-act="scorm">📦 ' + esc(u.scormExport) + '</button><a href="#/" class="chip">' + esc(u.quit) + '</a></div>', function (e) {
+      var b = e.target.closest('button,a'); if (!b || b.dataset.act === 'share' || b.dataset.act === 'scorm' || b.dataset.lang) return;
       if (b.dataset.stylePick) S.style = b.dataset.stylePick;
       if (b.dataset.fx) S.fx = b.dataset.fx === '1';
       if (b.dataset.opt) S[b.dataset.opt] = b.dataset.v === '1';
@@ -279,6 +301,120 @@
       save(); applySettings(); settings();
     });
   }
+
+  // ---------- scénarios ----------
+  function getText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }); }
+  function mdInline(t) {
+    return String(t || '').split(/\n\s*\n/).map(function (para) {
+      return '<p>' + esc(para.trim()).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\n/g, '<br>') + '</p>';
+    }).join('');
+  }
+  /** Active un scénario markdown : données enrichies (situation « scenario », ouverture, recettes). */
+  function activate(md, id) {
+    var r = root.Scenario.parse(md);
+    var ap = r.errors.length ? null : root.Scenario.apply(G0, M0, r.scenario);
+    var errs = r.errors.concat(ap ? ap.errors : []);
+    if (errs.length) return errs;
+    SC = { id: id || null, md: md, sc: r.scenario, warnings: r.warnings };
+    G = ap.game; M = ap.manga;
+    root.Hud.setData(G, M); root.Stream.setData(G, M);
+    pick.sit = 'scenario';
+    if (r.scenario.who && charOf(r.scenario.who)) pick.who = pick.who || r.scenario.who;
+    return null;
+  }
+  function deactivate() { SC = null; G = G0; M = M0; root.Hud.setData(G, M); root.Stream.setData(G, M); if (pick.sit === 'scenario') pick.sit = 'angry'; }
+  var scenarioErrors = null;
+  function openMd(md) {
+    var errs = activate(md, null);
+    if (errs) { scenarioErrors = errs; choose(); return; }
+    scenarioErrors = null;
+    root.Scenario.pack(md).then(function (z) {   // lien partageable : le texte voyage dans l'adresse
+      var q = new URLSearchParams(location.search); q.delete('scenario'); q.delete('md'); q.set('z', z); q.set('lang', LANG);
+      history.replaceState(null, '', location.pathname + '?' + q.toString() + '#/choose/scenario');
+      choose('scenario');
+    });
+  }
+  function readFile(file) {
+    if (!file || !/\.(md|markdown|txt)$/i.test(file.name)) return;
+    var fr = new FileReader(); fr.onload = function () { openMd(String(fr.result)); }; fr.readAsText(file);
+  }
+  /** Au démarrage : scénario demandé par l'adresse. */
+  function bootScenario() {
+    if (EMB) {   // paquet SCORM : scénario embarqué, reprise de la partie en cours
+      if (EMB.md) { var errs = activate(EMB.md, EMB.scenarioId); if (errs) scenarioErrors = errs; }
+      else if (EMB.situation) pick.sit = EMB.situation;
+      var saved = SCORM && SCORM.resume();
+      if (saved && saved.hash && /^#\/play\//.test(saved.hash)) {
+        try { root.sessionStorage.setItem(RESUME, JSON.stringify(saved)); } catch (e) { /* rien */ }
+        if (location.hash !== saved.hash) history.replaceState(null, '', location.pathname + location.search + saved.hash);   // sans « hashchange »
+      } else if (!/^#\/(play|choose)/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + '#/choose/' + (SC ? 'scenario' : pick.sit));
+      return Promise.resolve();
+    }
+    var q = new URLSearchParams(location.search), id = q.get('scenario'), url = q.get('md'), z = q.get('z');
+    var lib = fetch('scenarios/index.json').then(function (r) { return r.json(); }).then(function (d) { LIB = d.scenarios || []; }).catch(function () { LIB = []; });
+    var src = null;
+    if (z) src = root.Scenario.unpack(z);
+    else if (url) src = getText(url);
+    else if (id) src = lib.then(function () {
+      var e = LIB.filter(function (x) { return x.id === id && x.lang === LANG; })[0] || LIB.filter(function (x) { return x.id === id; })[0];
+      if (!e) throw new Error(id);
+      return getText(e.file);
+    });
+    return lib.then(function () { return src; }).then(function (md) {
+      if (md == null) return;
+      var errs = activate(md, id); if (errs) scenarioErrors = errs;
+    }).catch(function () { scenarioErrors = [M.ui.loadError]; });
+  }
+
+  // ---------- partage (liens + QR code) ----------
+  function scenarioQuery(l) {
+    var q = new URLSearchParams(location.search), o = { lang: l };
+    if (SC && SC.id) o.scenario = SC.id;
+    else if (SC && q.get('z')) o.z = q.get('z');
+    else if (SC && q.get('md')) o.md = q.get('md');
+    return o;
+  }
+  function share() {
+    var u = M.ui, links = [];
+    if (SC) links.push({ label: u.shareScenario, note: SC.id ? '' : u.shareFileNote, url: function (l) { return root.Share.url(scenarioQuery(l), '#/choose/scenario'); } });
+    if (game && html.dataset.screen === 'play') links.push({ label: u.shareGame, note: u.shareGameNote, url: function (l) {
+      return root.Share.url(SC ? scenarioQuery(l) : { lang: l }, '#/play/' + game.situation + '/' + game.seed + '/' + ctx.who); } });
+    links.push({ label: u.shareChoose, url: function (l) { return root.Share.url({ lang: l }, '#/choose' + (pick.sit && pick.sit !== 'scenario' ? '/' + pick.sit : '')); } });
+    root.Share.dialog({ ui: u, lang: LANG, langs: root.I18n.LANGS, links: links, sheet: sheet });
+  }
+  doc.addEventListener('click', function (e) { if (e.target.closest('[data-act="share"]')) share(); });
+
+  // ---------- export SCORM (enseignant) ----------
+  var EMB = root.NEGO_EMBED || null, SCORM = root.NegoScorm || null;
+  function scormSheet(version) {
+    var u = M.ui; version = version || '1.2';
+    var sit = G.situations.filter(function (x) { return x.id === (SC ? 'scenario' : pick.sit); })[0] || G.situations[0];
+    var title = SC ? SC.sc.title : fill(u.scormFree, { situation: sit.label });
+    sheet('<h2>📦 ' + esc(u.scormTitle) + '</h2><p>' + esc(u.scormHelp) + '</p>' +
+      '<div class="setrow"><span>' + esc(u.scormContent) + '</span><b>' + esc(title) + ' · ' + esc(u.languages[LANG]) + '</b></div>' +
+      '<div class="setrow"><span>' + esc(u.scormVersion) + '</span><div><button type="button" class="chip" data-scorm-v="1.2" aria-pressed="' + (version === '1.2') + '">' + esc(u.scorm12) + '</button>' +
+      '<button type="button" class="chip" data-scorm-v="2004" aria-pressed="' + (version === '2004') + '">' + esc(u.scorm2004) + '</button></div></div>' +
+      '<button type="button" class="big-btn" data-scorm-build>⬇ ' + esc(u.scormBuild) + '</button><p class="share-note" id="scorm-msg" role="status"></p>', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.scormV) return scormSheet(b.dataset.scormV);
+      if (!b.hasAttribute('data-scorm-build')) return;
+      var msg = $('#scorm-msg'); msg.textContent = u.scormBuilding; b.disabled = true;
+      root.NegoScormExport.scormPackage({ version: version, lang: LANG, md: SC ? SC.md : null, scenarioId: SC ? SC.id : null, situation: SC ? 'scenario' : sit.id, title: 'Nego Manga — ' + title }).then(function (blob) {
+        var name = 'nego-manga-' + (SC ? (SC.id || 'scenario') : sit.id) + '-' + LANG + '-scorm' + version.replace('.', '') + '.zip';
+        var a = doc.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; doc.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+        msg.textContent = fill(u.scormDone, { file: name }); b.disabled = false;
+      }).catch(function (err) { msg.textContent = '✗ ' + err.message; b.disabled = false; });
+    });
+  }
+  function fill(t, o) { return String(t || '').replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); }
+  function scormSave() { if (SCORM && game) SCORM.save({ hash: location.hash, moves: moveList(), guess: game.guess }); }
+  function scormEnd() {
+    if (!SCORM || !game) return;
+    var seen = {}; log.forEach(function (l) { if (l.concept) seen[l.concept] = true; });
+    SCORM.complete({ status: game.status, pegs: E.pegs(G, game), concepts: Object.keys(seen), target: SC && game.situation === 'scenario' ? SC.sc.concepts : null });
+  }
+  doc.addEventListener('click', function (e) { if (e.target.closest('[data-act="scorm"]')) scormSheet(); });
 
   // ---------- langue ----------
   function langChips(cls) {
@@ -313,12 +449,14 @@
       start(h[1], (+h[2] >>> 0) || 1, who, res && res.moves);
       if (res && res.guess) game.guess = res.guess;
     } else if (h[0] === 'choose') choose(h[1]);
+    else if (SC || EMB) choose(SC ? 'scenario' : pick.sit);
     else home();
   }
 
   LANG = root.I18n.detect();
+  if (EMB && !new URLSearchParams(location.search).get('lang') && root.I18n.norm(EMB.lang)) LANG = EMB.lang;
   root.I18n.load(LANG).then(function (d) {
-    G = d.game; M = d.manga;
+    G = G0 = d.game; M = M0 = d.manga;
     html.lang = LANG;
     load();
     doc.title = M.title;
@@ -338,9 +476,11 @@
     applySettings();
     if (root.matchMedia) root.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', applySettings);
     root.addEventListener('hashchange', route);
+    root.addEventListener('dragover', function (e) { e.preventDefault(); });
+    root.addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) { if (location.hash.indexOf('#/choose') !== 0) location.hash = '#/choose/scenario'; readFile(f); } });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') $('#sheet').hidden = true; });
-    route();
+    bootScenario().then(route);
   });
 
-  root.App = { state: function () { return { game: game, log: log, busy: busy, lang: LANG, moves: moveList() }; } };
+  root.App = { state: function () { return { game: game, log: log, busy: busy, lang: LANG, moves: moveList(), scenario: SC }; } };
 })(typeof self !== 'undefined' ? self : this);

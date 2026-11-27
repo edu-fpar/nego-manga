@@ -1,0 +1,77 @@
+{
+ "generator": "tools/build-scenarios.js",
+ "scenarios": [
+  {
+   "id": "angry-supplier",
+   "lang": "en",
+   "file": "scenarios/en/angry-supplier.md",
+   "title": "The Angry Supplier",
+   "description": "Late delivery, rising prices: your supplier arrives already angry. Calm things down, find out who decides, then trade rather than give in.",
+   "situation": "angry"
+  },
+  {
+   "id": "divided-partners",
+   "lang": "en",
+   "file": "scenarios/en/divided-partners.md",
+   "title": "Two Divided Partners",
+   "description": "You're buying a small agency. Across the table, two partners who disagree with each other: until someone speaks for both, nothing moves.",
+   "situation": "duo"
+  },
+  {
+   "id": "rushed-client",
+   "lang": "en",
+   "file": "scenarios/en/rushed-client.md",
+   "title": "The Rushed Client",
+   "description": "A client has a train in twenty minutes, demands an immediate discount and threatens to sign elsewhere. But do they really have another option? Time is against you… or on your side.",
+   "situation": "rush"
+  },
+  {
+   "id": "angry-supplier",
+   "lang": "es",
+   "file": "scenarios/es/angry-supplier.md",
+   "title": "Un proveedor de mal humor",
+   "description": "Entrega con retraso, precios al alza: su proveedor llega ya de mal humor. Calme los ánimos, averigüe quién decide y luego intercambie en lugar de ceder.",
+   "situation": "angry"
+  },
+  {
+   "id": "divided-partners",
+   "lang": "es",
+   "file": "scenarios/es/divided-partners.md",
+   "title": "Dos socios en desacuerdo",
+   "description": "Usted compra una pequeña agencia. Enfrente, dos socios que no se ponen de acuerdo: mientras nadie hable por el grupo, nada avanza.",
+   "situation": "duo"
+  },
+  {
+   "id": "rushed-client",
+   "lang": "es",
+   "file": "scenarios/es/rushed-client.md",
+   "title": "El cliente con prisa",
+   "description": "Un cliente tiene un tren en veinte minutos, exige un descuento inmediato y amenaza con firmar en otra parte. ¿Pero de verdad tiene otra opción? El tiempo juega contra usted… o a su favor.",
+   "situation": "rush"
+  },
+  {
+   "id": "angry-supplier",
+   "lang": "fr",
+   "file": "scenarios/fr/angry-supplier.md",
+   "title": "Le fournisseur en colère",
+   "description": "Livraison en retard, prix en hausse : votre fournisseur arrive déjà énervé. Calmez le jeu, découvrez qui décide, puis échangez plutôt que de céder.",
+   "situation": "angry"
+  },
+  {
+   "id": "divided-partners",
+   "lang": "fr",
+   "file": "scenarios/fr/divided-partners.md",
+   "title": "Deux associés divisés",
+   "description": "Vous rachetez une petite agence. En face, deux associés qui ne sont pas d'accord entre eux : tant que personne ne parle pour les deux, rien n'avance.",
+   "situation": "duo"
+  },
+  {
+   "id": "rushed-client",
+   "lang": "fr",
+   "file": "scenarios/fr/rushed-client.md",
+   "title": "Le client pressé",
+   "description": "Un client a un train dans vingt minutes, exige une remise immédiate et menace de signer ailleurs. Mais a-t-il vraiment une autre solution ? Le temps joue contre vous… ou pour vous.",
+   "situation": "rush"
+  }
+ ]
+}

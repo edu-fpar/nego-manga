@@ -124,5 +124,5 @@
     }
   }
 
-  root.Stream = { init: init, start: start, turn: turn, apply: apply, band: function (s) { if (game) band(s); } };
+  root.Stream = { setData: function (g, m) { G = g; M = m; }, init: init, start: start, turn: turn, apply: apply, band: function (s) { if (game) band(s); } };
 })(typeof self !== 'undefined' ? self : this);
