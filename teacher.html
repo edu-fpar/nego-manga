@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr" data-style="encre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nego Manga — enseignant</title>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/manga.css">
+<link rel="stylesheet" href="css/hud.css">
+<style>
+  /* page enseignant : sobre, lisible, mêmes variables de style que le jeu */
+  body { background: var(--page); }
+  .t-wrap { max-width: 860px; margin: 0 auto; padding: 18px 18px 60px; }
+  .t-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .t-top a { color: inherit; font-weight: 700; }
+  h1 { font: 400 40px/1 var(--font-sfx); letter-spacing: 1px; margin: 14px 0 6px; }
+  h2 { font: 400 26px/1.1 var(--font-sfx); letter-spacing: 1px; margin: 28px 0 8px; }
+  .lead { font-size: 16px; margin: 0 0 8px; }
+  .box { background: var(--ui-bg); border: 3px solid var(--ui-line); border-radius: 14px; padding: 14px 16px; box-shadow: 4px 4px 0 var(--ui-line); }
+  .help { font-size: 14px; opacity: .85; margin: 0 0 10px; }
+  label.f { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px; }
+  input[type=text], textarea { width: 100%; border: 2px solid var(--ui-line); border-radius: 10px; padding: 8px 10px; font: 14px/1.4 system-ui, sans-serif; background: var(--ui-soft); color: var(--ui-ink); }
+  textarea.code, pre.prompt { font: 13px/1.45 ui-monospace, Consolas, monospace; }
+  pre.prompt { white-space: pre-wrap; background: var(--ui-soft); border: 2px dashed var(--ui-line); border-radius: 10px; padding: 10px; margin: 6px 0; max-height: 280px; overflow: auto; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .concepts label { display: inline-flex; gap: 4px; align-items: center; font-size: 13px; margin: 2px 8px 2px 0; }
+  .result { margin-top: 10px; }
+  .result.ok b.verdict { color: #2b9348; } .result.ko b.verdict { color: #e10600; }
+  .result ul { margin: 4px 0; padding-left: 20px; font-size: 13px; }
+  .drop { outline: 3px dashed var(--accent); outline-offset: 4px; }
+  .refs li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<div id="defs"></div>
+<div class="t-wrap" id="page"></div>
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/scenario.js"></script>
+<script src="js/director.js"></script>
+<script src="js/checker.js"></script>
+<script>
+(function () {
+  'use strict';
+  var LANG = I18n.detect(), M, G, data = {}, last = null;
+  var $ = function (s) { return document.querySelector(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var fill = function (t, o) { return String(t).replace(/\{(\w+)\}/g, function (_, k) { return o[k] != null ? o[k] : ''; }); };
+  function copy(text, btn, label) {
+    var done = function () { btn.textContent = '✓ ' + M.teacher.copied; setTimeout(function () { btn.textContent = label; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, done); else done();
+  }
+  function getText(u) { return fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.text(); }); }
+
+  function prompt() {
+    var t = M.teacher, langName = M.ui.languages[$('#f-lang').value];
+    var cs = [].map.call(document.querySelectorAll('.concepts input:checked'), function (i) { return i.value + ' (' + M.concepts[i.value] + ')'; }).join(', ') || '—';
+    return fill(t.prompt, { lang: langName + ' (lang: ' + $('#f-lang').value + ')', public: $('#f-public').value || $('#f-public').placeholder,
+      case: $('#f-case').value || $('#f-case').placeholder, concepts: cs, profile: $('#f-profile').value === 'fixed' ? t.profileFixed : t.profileRandom });
+  }
+  function refreshPrompt() { $('#prompt').textContent = prompt(); }
+
+  function render() {
+    var t = M.teacher, u = M.ui;
+    document.title = t.title;
+    $('#page').innerHTML =
+      '<div class="t-top"><a href="index.html?lang=' + LANG + '">← ' + esc(t.back) + '</a><div class="langs">' + I18n.LANGS.map(function (l) {
+        return '<a class="chip" href="?lang=' + l + '" aria-pressed="' + (l === LANG) + '">' + esc(u.languages[l]) + '</a>'; }).join('') + '</div></div>' +
+      '<h1>' + esc(t.title) + '</h1><p class="lead">' + esc(t.lead) + '</p>' +
+      // 1. consigne
+      '<h2>' + esc(t.aiTitle) + '</h2><div class="box"><p class="help">' + esc(t.aiHelp) + '</p>' +
+      '<label class="f" for="f-public">' + esc(t.fPublic) + '</label><input type="text" id="f-public" placeholder="' + esc(t.fPublicPh) + '">' +
+      '<label class="f" for="f-case">' + esc(t.fCase) + '</label><textarea id="f-case" rows="3" placeholder="' + esc(t.fCasePh) + '"></textarea>' +
+      '<label class="f">' + esc(t.fConcepts) + '</label><div class="concepts">' + Object.keys(M.concepts).map(function (k) {
+        return '<label><input type="checkbox" value="' + k + '"' + ('CEF'.indexOf(k) >= 0 ? ' checked' : '') + '> <b>' + k + '</b> ' + esc(M.concepts[k]) + '</label>'; }).join('') + '</div>' +
+      '<div class="row"><label class="f" for="f-lang">' + esc(t.fLang) + '</label><select id="f-lang">' + I18n.LANGS.map(function (l) { return '<option value="' + l + '"' + (l === LANG ? ' selected' : '') + '>' + esc(u.languages[l]) + '</option>'; }).join('') + '</select>' +
+      '<label class="f" for="f-profile">' + esc(t.fProfile) + '</label><select id="f-profile"><option value="random">' + esc(t.profileRandom) + '</option><option value="fixed">' + esc(t.profileFixed) + '</option></select></div>' +
+      '<label class="f">' + esc(t.promptLabel) + '</label><pre class="prompt" id="prompt" contenteditable="true"></pre>' +
+      '<div class="row"><button type="button" class="chip" id="b-copy">📋 ' + esc(t.copy) + '</button><button type="button" class="chip" id="b-full">📋 ' + esc(t.copyFull) + '</button></div></div>' +
+      // 2. vérifier
+      '<h2>' + esc(t.checkTitle) + '</h2><div class="box" id="checkbox"><p class="help">' + esc(t.checkHelp) + '</p>' +
+      '<textarea class="code" id="md" rows="12" placeholder="' + esc(t.checkPh) + '"></textarea>' +
+      '<div class="row"><button type="button" class="big-btn" id="b-check">' + esc(t.check) + '</button></div><div class="result" id="result" role="status"></div></div>' +
+      // 3. skill
+      '<h2>' + esc(t.skillTitle) + '</h2><div class="box"><p class="help">' + esc(t.skillHelp) + '</p><div class="row">' +
+      '<a class="chip" href="skill/nego-manga-scenario.skill" download>⬇ ' + esc(t.skillDownload) + '</a>' +
+      '<a class="chip" href="skill/nego-manga-scenario/SKILL.md">' + esc(t.skillRead) + '</a><a class="chip" href="llms.txt">' + esc(t.llms) + '</a></div></div>' +
+      // 4. références
+      '<h2>' + esc(t.refTitle) + '</h2><div class="box"><ul class="refs">' +
+      '<li><a href="docs/format-scenario' + (LANG === 'fr' ? '' : '.' + LANG) + '.md">' + esc(t.refFormat) + '</a></li>' +
+      '<li><a href="index.html?lang=' + LANG + '#/choose">' + esc(t.refLib) + '</a> — ' + data.lib.filter(function (x) { return x.lang === LANG; }).map(function (x) { return '<a href="' + esc(x.file) + '">' + esc(x.title) + '</a>'; }).join(' · ') + '</li>' +
+      '<li>' + esc(t.refScorm) + '</li></ul></div>';
+    ['#f-public', '#f-case', '#f-lang', '#f-profile'].forEach(function (s) { $(s).addEventListener('input', refreshPrompt); });
+    document.querySelectorAll('.concepts input').forEach(function (i) { i.addEventListener('change', refreshPrompt); });
+    refreshPrompt();
+    $('#b-copy').onclick = function () { copy($('#prompt').textContent, this, '📋 ' + t.copy); };
+    $('#b-full').onclick = function () {
+      var b = this, l = $('#f-lang').value, ex = data.lib.filter(function (x) { return x.lang === l; })[0];
+      Promise.all([getText('docs/format-scenario' + (l === 'fr' ? '' : '.' + l) + '.md'), ex ? getText(ex.file) : Promise.resolve('')]).then(function (d) {
+        copy($('#prompt').textContent + '\n\n=====\n\n' + d[0] + (d[1] ? '\n\n=====\n\n' + d[1] : ''), b, '📋 ' + t.copyFull);
+      });
+    };
+    $('#b-check').onclick = check;
+    var box = $('#checkbox');
+    box.addEventListener('dragover', function (e) { e.preventDefault(); box.classList.add('drop'); });
+    box.addEventListener('dragleave', function () { box.classList.remove('drop'); });
+    box.addEventListener('drop', function (e) {
+      e.preventDefault(); box.classList.remove('drop');
+      var f = e.dataTransfer.files[0]; if (!f) return;
+      var r = new FileReader(); r.onload = function () { $('#md').value = r.result; check(); }; r.readAsText(f);
+    });
+  }
+
+  function loadLang(l) {
+    if (data[l]) return Promise.resolve(data[l]);
+    return I18n.load(l).then(function (d) { data[l] = { game: d.game, manga: d.manga }; return data[l]; });
+  }
+  function check() {
+    var t = M.teacher, md = $('#md').value;
+    if (!md.trim()) return;
+    var lang = (Scenario.parse(md).scenario.lang || LANG);
+    $('#result').textContent = '…';
+    loadLang(lang).then(function () {
+      var r = Checker.check(md, { lang: lang, games: 200, load: function (l) { return data[l] || data[lang]; } });
+      last = { md: md, r: r, lang: lang };
+      var ok = !r.errors.length;
+      var list = function (title, arr, sym) { return arr.length ? '<b>' + esc(title) + '</b><ul>' + arr.map(function (x) { return '<li>' + sym + ' ' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; };
+      $('#result').className = 'result ' + (ok ? 'ok' : 'ko');
+      $('#result').innerHTML = '<p><b class="verdict">' + (ok ? '✓ ' + esc(t.ok) : '✗ ' + esc(t.ko)) + '</b> — ' + esc(r.scenario.title || '') + (r.summary ? ' · ' + esc(r.summary) : '') + '</p>' +
+        list(t.errors, r.errors, '✗') + list(t.warnings, r.warnings, '⚠') +
+        '<div class="row">' + (ok ? '<button type="button" class="big-btn" id="b-play">▶ ' + esc(t.play) + '</button>' : '') +
+        '<button type="button" class="chip" id="b-dl">⬇ ' + esc(t.download) + '</button>' +
+        (r.errors.length || r.warnings.length ? '<button type="button" class="chip" id="b-fix">📋 ' + esc(t.fixPrompt) + '</button>' : '') + '</div>';
+      var bp = $('#b-play'); if (bp) bp.onclick = function () { Scenario.pack(md).then(function (z) { window.open('index.html?lang=' + lang + '&z=' + z + '#/choose/scenario', '_blank'); }); };
+      $('#b-dl').onclick = function () {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }));
+        a.download = (r.scenario.title || 'scenario').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.md';
+        document.body.appendChild(a); a.click(); a.remove();
+      };
+      var bf = $('#b-fix'); if (bf) bf.onclick = function () { copy(fill(t.fix, { issues: r.errors.concat(r.warnings).map(function (x) { return '- ' + x; }).join('\n') }) + '\n\n' + md, bf, '📋 ' + t.fixPrompt); };
+    });
+  }
+
+  Promise.all([I18n.load(LANG), fetch('scenarios/index.json').then(function (r) { return r.json(); }).catch(function () { return { scenarios: [] }; })]).then(function (d) {
+    M = d[0].manga; G = d[0].game; data[LANG] = { game: G, manga: M }; data.lib = d[1].scenarios || [];
+    document.documentElement.lang = LANG;
+    render();
+  });
+})();
+</script>
+</body>
+</html>

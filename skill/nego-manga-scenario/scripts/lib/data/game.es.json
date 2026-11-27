@@ -1,0 +1,1019 @@
+{
+ "format": "nego-duel/1",
+ "lang": "es",
+ "title": "Nego Duel",
+ "scale": {
+  "min": 0,
+  "max": 10
+ },
+ "dims": [
+  {
+   "id": "stress",
+   "label": "Resistencia al estrés",
+   "icon": "shield"
+  },
+  {
+   "id": "power",
+   "label": "Relación de fuerzas",
+   "icon": "zap"
+  },
+  {
+   "id": "decision",
+   "label": "Poder de decisión",
+   "icon": "crown"
+  }
+ ],
+ "situations": [
+  {
+   "id": "wait",
+   "emoji": "🪑",
+   "label": "Espera",
+   "batna": 4,
+   "group": 1,
+   "emotion": 0,
+   "patience": 10,
+   "mine": 9,
+   "theirs": 2
+  },
+  {
+   "id": "angry",
+   "emoji": "😡",
+   "label": "Enfado",
+   "group": 1,
+   "emotion": 3,
+   "patience": 9,
+   "mine": 9,
+   "theirs": 2,
+   "batna": 4
+  },
+  {
+   "id": "duo",
+   "emoji": "⚔️",
+   "label": "Dúo dividido",
+   "group": 2,
+   "emotion": 1,
+   "patience": 10,
+   "mine": 9,
+   "theirs": 2,
+   "batna": 4
+  },
+  {
+   "id": "crowd",
+   "emoji": "👥",
+   "label": "Grupo",
+   "group": 3,
+   "emotion": 2,
+   "patience": 10,
+   "mine": 9,
+   "theirs": 2,
+   "batna": 4
+  },
+  {
+   "id": "rush",
+   "emoji": "⏱️",
+   "label": "Con prisa",
+   "group": 1,
+   "emotion": 1,
+   "patience": 7,
+   "mine": 9,
+   "theirs": 3,
+   "batna": 4
+  }
+ ],
+ "registers": [
+  {
+   "id": "emotion",
+   "label": "Emoción",
+   "icon": "drama",
+   "side": "left",
+   "color": "#e8590c"
+  },
+  {
+   "id": "power",
+   "label": "Poder",
+   "icon": "zap",
+   "side": "left",
+   "color": "#7048e8"
+  },
+  {
+   "id": "ask",
+   "label": "Petición",
+   "icon": "megaphone",
+   "side": "right",
+   "color": "#1c7ed6"
+  },
+  {
+   "id": "frame",
+   "label": "Marco",
+   "icon": "frame",
+   "side": "right",
+   "color": "#0ca678"
+  },
+  {
+   "id": "offer",
+   "label": "Oferta",
+   "icon": "gift",
+   "side": "right",
+   "color": "#d6336c"
+  }
+ ],
+ "moves": [
+  {
+   "id": "anger",
+   "register": "emotion",
+   "emoji": "😠",
+   "label": "Enfado",
+   "always": {
+    "power": 2
+   },
+   "rules": [
+    {
+     "if": {
+      "stress": [
+       1,
+       2
+      ],
+      "power": [
+       3,
+       5
+      ]
+     },
+     "then": {
+      "react": "walkout",
+      "leave": "forever"
+     }
+    },
+    {
+     "if": {
+      "stress": [
+       1,
+       2
+      ],
+      "power": [
+       1,
+       2
+      ]
+     },
+     "then": {
+      "react": "leaveReturn",
+      "leave": "return",
+      "returnIn": 2,
+      "theirs": 1
+     }
+    },
+    {
+     "if": {
+      "stress": [
+       3,
+       3
+      ]
+     },
+     "then": {
+      "react": "tense",
+      "emotion": 1
+     }
+    },
+    {
+     "if": {
+      "stress": [
+       4,
+       5
+      ],
+      "power": [
+       3,
+       5
+      ]
+     },
+     "then": {
+      "react": "escalate",
+      "emotion": 2
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "absorb",
+      "theirs": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "calm",
+   "register": "emotion",
+   "emoji": "😌",
+   "label": "Calma",
+   "always": {
+    "emotion": -1
+   },
+   "rules": [
+    {
+     "if": {},
+     "then": {
+      "react": "relax"
+     }
+    }
+   ]
+  },
+  {
+   "id": "empathy",
+   "register": "emotion",
+   "emoji": "🫶",
+   "label": "Empatía",
+   "always": {
+    "emotion": -2,
+    "patience": 1
+   },
+   "rules": [
+    {
+     "if": {
+      "stress": [
+       1,
+       2
+      ]
+     },
+     "then": {
+      "react": "relief",
+      "theirs": 1
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "relax"
+     }
+    }
+   ]
+  },
+  {
+   "id": "silence",
+   "register": "emotion",
+   "emoji": "🤐",
+   "label": "Silencio",
+   "always": {
+    "patience": -1
+   },
+   "rules": [
+    {
+     "if": {
+      "stress": [
+       1,
+       2
+      ]
+     },
+     "then": {
+      "react": "fill",
+      "theirs": 1
+     }
+    },
+    {
+     "if": {
+      "stress": [
+       3,
+       3
+      ]
+     },
+     "then": {
+      "react": "uneasy",
+      "emotion": 1
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "stare"
+     }
+    }
+   ]
+  },
+  {
+   "id": "humour",
+   "register": "emotion",
+   "emoji": "😄",
+   "label": "Humor",
+   "rules": [
+    {
+     "if": {
+      "emotion": [
+       3,
+       5
+      ]
+     },
+     "then": {
+      "react": "offended",
+      "emotion": 1
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "laugh",
+      "emotion": -1
+     }
+    }
+   ]
+  },
+  {
+   "id": "batna",
+   "register": "power",
+   "emoji": "📞",
+   "label": "Alternativa",
+   "always": {
+    "power": 2
+   },
+   "rules": [
+    {
+     "if": {
+      "power": [
+       4,
+       5
+      ]
+     },
+     "then": {
+      "react": "shrug",
+      "emotion": 1
+     }
+    },
+    {
+     "if": {
+      "power": [
+       1,
+       2
+      ]
+     },
+     "then": {
+      "react": "worried",
+      "theirs": 2
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "worried",
+      "theirs": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "deadline",
+   "register": "power",
+   "emoji": "⏰",
+   "label": "Plazo",
+   "always": {
+    "patience": -2
+   },
+   "rules": [
+    {
+     "if": {
+      "power": [
+       1,
+       2
+      ]
+     },
+     "then": {
+      "react": "hurry",
+      "theirs": 2
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "irritated",
+      "emotion": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ultimatum",
+   "register": "power",
+   "emoji": "💣",
+   "label": "Ultimátum",
+   "rules": [
+    {
+     "if": {
+      "power": [
+       4,
+       5
+      ]
+     },
+     "then": {
+      "react": "walkout",
+      "leave": "forever"
+     }
+    },
+    {
+     "if": {
+      "power": [
+       3,
+       3
+      ],
+      "stress": [
+       1,
+       3
+      ]
+     },
+     "then": {
+      "react": "walkout",
+      "leave": "forever"
+     }
+    },
+    {
+     "if": {
+      "power": [
+       3,
+       3
+      ]
+     },
+     "then": {
+      "react": "resent",
+      "emotion": 2
+     }
+    },
+    {
+     "if": {
+      "stress": [
+       1,
+       2
+      ]
+     },
+     "then": {
+      "react": "cave",
+      "deal": true
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "resent",
+      "theirs": 2,
+      "emotion": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "register": "ask",
+   "emoji": "🗣️",
+   "label": "Pedir",
+   "rules": [
+    {
+     "if": {
+      "emotion": [
+       3,
+       5
+      ]
+     },
+     "then": {
+      "react": "refuse",
+      "emotion": 1
+     }
+    },
+    {
+     "if": {
+      "power": [
+       1,
+       2
+      ]
+     },
+     "then": {
+      "react": "concede",
+      "theirs": 2
+     }
+    },
+    {
+     "if": {
+      "power": [
+       3,
+       3
+      ]
+     },
+     "then": {
+      "react": "concede",
+      "theirs": 1
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "counter"
+     }
+    }
+   ]
+  },
+  {
+   "id": "anchor",
+   "register": "ask",
+   "emoji": "📈",
+   "label": "Apuntar alto",
+   "always": {
+    "mine": 1,
+    "power": 1
+   },
+   "rules": [
+    {
+     "if": {
+      "power": [
+       4,
+       5
+      ]
+     },
+     "then": {
+      "react": "irritated",
+      "emotion": 1
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "note"
+     }
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "register": "ask",
+   "emoji": "❓",
+   "label": "Pregunta",
+   "always": {
+    "emotion": -1,
+    "reveal": "power"
+   },
+   "rules": [
+    {
+     "if": {},
+     "then": {
+      "react": "explain"
+     }
+    }
+   ]
+  },
+  {
+   "id": "who",
+   "register": "frame",
+   "emoji": "👑",
+   "label": "¿Quién decide?",
+   "always": {
+    "reveal": "decision"
+   },
+   "rules": [
+    {
+     "if": {
+      "decision": [
+       1,
+       2
+      ]
+     },
+     "then": {
+      "react": "callBoss",
+      "deciderJoins": true
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "nod"
+     }
+    }
+   ]
+  },
+  {
+   "id": "spokes",
+   "register": "frame",
+   "emoji": "☝️",
+   "label": "Portavoz",
+   "rules": [
+    {
+     "if": {
+      "group": true
+     },
+     "then": {
+      "react": "align",
+      "framed": true,
+      "emotion": -1
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "puzzled",
+      "emotion": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "agenda",
+   "register": "frame",
+   "emoji": "📋",
+   "label": "Orden del día",
+   "always": {
+    "patience": 2
+   },
+   "rules": [
+    {
+     "if": {
+      "group": true
+     },
+     "then": {
+      "react": "note",
+      "emotion": -1
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "note"
+     }
+    }
+   ]
+  },
+  {
+   "id": "pause",
+   "register": "frame",
+   "emoji": "☕",
+   "label": "Pausa",
+   "always": {
+    "emotion": -2
+   },
+   "rules": [
+    {
+     "if": {},
+     "then": {
+      "react": "breathe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "lower",
+   "register": "offer",
+   "emoji": "📉",
+   "label": "Bajar",
+   "always": {
+    "mine": -2,
+    "power": -1
+   },
+   "rules": [
+    {
+     "if": {
+      "power": [
+       1,
+       2
+      ]
+     },
+     "then": {
+      "react": "reciprocate",
+      "theirs": 1
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "take"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ifthen",
+   "register": "offer",
+   "emoji": "🔀",
+   "label": "Si… entonces",
+   "rules": [
+    {
+     "if": {
+      "emotion": [
+       3,
+       5
+      ]
+     },
+     "then": {
+      "react": "refuse"
+     }
+    },
+    {
+     "if": {
+      "power": [
+       4,
+       5
+      ]
+     },
+     "then": {
+      "react": "trade",
+      "mine": -1,
+      "theirs": 1
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "trade",
+      "mine": -1,
+      "theirs": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "topic",
+   "register": "offer",
+   "emoji": "🔄",
+   "label": "Otro tema",
+   "once": true,
+   "always": {
+    "emotion": -1
+   },
+   "rules": [
+    {
+     "if": {},
+     "then": {
+      "react": "idea",
+      "theirs": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gift",
+   "register": "offer",
+   "emoji": "🎁",
+   "label": "Regalo",
+   "always": {
+    "emotion": -2,
+    "power": -1
+   },
+   "rules": [
+    {
+     "if": {
+      "power": [
+       4,
+       5
+      ]
+     },
+     "then": {
+      "react": "suspicious"
+     }
+    },
+    {
+     "if": {},
+     "then": {
+      "react": "pleased",
+      "theirs": 1
+     }
+    }
+   ]
+  }
+ ],
+ "reactions": {
+  "escalate": {
+   "emoji": "🤬",
+   "label": "Se acalora"
+  },
+  "tense": {
+   "emoji": "😤",
+   "label": "Se tensa"
+  },
+  "absorb": {
+   "emoji": "😐",
+   "label": "Aguanta"
+  },
+  "leaveReturn": {
+   "emoji": "🚶",
+   "label": "Sale… volverá"
+  },
+  "walkout": {
+   "emoji": "🚪",
+   "label": "Se va para siempre"
+  },
+  "relax": {
+   "emoji": "😌",
+   "label": "Se relaja"
+  },
+  "relief": {
+   "emoji": "😮‍💨",
+   "label": "Alivio"
+  },
+  "fill": {
+   "emoji": "😅",
+   "label": "Llena el silencio"
+  },
+  "uneasy": {
+   "emoji": "😬",
+   "label": "Incomodidad"
+  },
+  "stare": {
+   "emoji": "😶",
+   "label": "Imperturbable"
+  },
+  "offended": {
+   "emoji": "😒",
+   "label": "Se ofende"
+  },
+  "laugh": {
+   "emoji": "😄",
+   "label": "Se ríe"
+  },
+  "refuse": {
+   "emoji": "✋",
+   "label": "Se niega"
+  },
+  "concede": {
+   "emoji": "👍",
+   "label": "Cede"
+  },
+  "counter": {
+   "emoji": "🙅",
+   "label": "Contrapropone"
+  },
+  "irritated": {
+   "emoji": "😠",
+   "label": "Se irrita"
+  },
+  "note": {
+   "emoji": "📝",
+   "label": "Toma nota"
+  },
+  "explain": {
+   "emoji": "💬",
+   "label": "Explica"
+  },
+  "callBoss": {
+   "emoji": "📲",
+   "label": "Llama a quien decide"
+  },
+  "nod": {
+   "emoji": "👌",
+   "label": "Decide por su cuenta"
+  },
+  "align": {
+   "emoji": "🫡",
+   "label": "Se alinea"
+  },
+  "puzzled": {
+   "emoji": "🤨",
+   "label": "Perplejidad"
+  },
+  "breathe": {
+   "emoji": "☕",
+   "label": "Respira"
+  },
+  "reciprocate": {
+   "emoji": "🤝",
+   "label": "Corresponde"
+  },
+  "take": {
+   "emoji": "😏",
+   "label": "Se lo queda"
+  },
+  "trade": {
+   "emoji": "🔀",
+   "label": "Intercambio"
+  },
+  "idea": {
+   "emoji": "💡",
+   "label": "Nueva vía"
+  },
+  "suspicious": {
+   "emoji": "🧐",
+   "label": "Desconfía"
+  },
+  "pleased": {
+   "emoji": "😊",
+   "label": "Lo agradece"
+  },
+  "shrug": {
+   "emoji": "🤷",
+   "label": "Indiferencia"
+  },
+  "worried": {
+   "emoji": "😟",
+   "label": "Se inquieta"
+  },
+  "hurry": {
+   "emoji": "😰",
+   "label": "Acelera"
+  },
+  "resent": {
+   "emoji": "😠",
+   "label": "Rencor"
+  },
+  "cave": {
+   "emoji": "🏳️",
+   "label": "Lo cede todo"
+  },
+  "cacophony": {
+   "emoji": "🗯️",
+   "label": "Desacuerdo interno"
+  },
+  "veto": {
+   "emoji": "👑",
+   "label": "Veto de quien decide"
+  },
+  "deal": {
+   "emoji": "🤝",
+   "label": "Acuerdo"
+  },
+  "outburst": {
+   "emoji": "💥",
+   "label": "Explota"
+  },
+  "timeout": {
+   "emoji": "⌛",
+   "label": "Paciencia agotada"
+  },
+  "back": {
+   "emoji": "🔙",
+   "label": "Vuelve"
+  },
+  "away": {
+   "emoji": "🚪",
+   "label": "Ausencia"
+  }
+ },
+ "moods": [
+  "😌",
+  "🙂",
+  "😐",
+  "😠",
+  "😡",
+  "🤬"
+ ],
+ "characters": [
+  {
+   "id": "amina",
+   "name": "Amina Diallo",
+   "avatar": "👩🏾‍💼",
+   "desc": "34 años, compradora en la industria"
+  },
+  {
+   "id": "lucas",
+   "name": "Lucas Martin",
+   "avatar": "👨🏻",
+   "desc": "26 años, recién graduado"
+  },
+  {
+   "id": "mei",
+   "name": "Mei Chen",
+   "avatar": "👩🏻‍💼",
+   "desc": "45 años, directora comercial"
+  },
+  {
+   "id": "karim",
+   "name": "Karim Benali",
+   "avatar": "🧔🏽",
+   "desc": "52 años, con discapacidad auditiva, lee los labios"
+  },
+  {
+   "id": "jeanne",
+   "name": "Jeanne Morel",
+   "avatar": "👩🏼‍🦽",
+   "desc": "61 años, se desplaza en silla de ruedas"
+  },
+  {
+   "id": "sacha",
+   "name": "Sacha Petit",
+   "avatar": "🧑🏼",
+   "desc": "23 años, en formación dual"
+  },
+  {
+   "id": "rahul",
+   "name": "Rahul Sharma",
+   "avatar": "👨🏾‍💼",
+   "desc": "38 años, ingeniero"
+  },
+  {
+   "id": "ines",
+   "name": "Inès Rodrigues",
+   "avatar": "👩🏽‍🦯",
+   "desc": "29 años, con discapacidad visual, se desplaza con bastón blanco"
+  },
+  {
+   "id": "paul",
+   "name": "Paul Nguyen",
+   "avatar": "👴🏻",
+   "desc": "67 años, consultor jubilado"
+  },
+  {
+   "id": "fatou",
+   "name": "Fatou Ndiaye",
+   "avatar": "👩🏿",
+   "desc": "41 años, empresaria"
+  },
+  {
+   "id": "tomas",
+   "name": "Tomás Silva",
+   "avatar": "🧑🏽‍🦱",
+   "desc": "31 años, trabajador independiente"
+  },
+  {
+   "id": "noor",
+   "name": "Noor Haddad",
+   "avatar": "🧕🏽",
+   "desc": "36 años, jurista"
+  }
+ ]
+}

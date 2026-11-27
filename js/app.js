@@ -50,7 +50,7 @@
       '<div class="actor">' + PU.face(c, 'smug', { shot: 'gros', label: '', style: '--cx:6%;--cw:88%;--ch:58%' }) + '</div></div>' +
       '<h1 class="title">' + esc(M.ui.homeTitle) + '</h1>' +
       '<p class="sub">' + esc(M.ui.homeSub) + '</p>' +
-      '<a class="big-btn" href="#/choose">' + esc(M.ui.play) + ' ▶</a>' + langChips('home-langs') + '</div>';
+      '<a class="big-btn" href="#/choose">' + esc(M.ui.play) + ' ▶</a>' + langChips('home-langs') + '<a class="home-teacher" href="teacher.html?lang=' + LANG + '">🎓 ' + esc(M.ui.teacherLink) + '</a></div>';
   }
 
   // ---------- choix ----------
@@ -292,7 +292,7 @@
       '<div class="setrow"><span>' + esc(u.style) + '</span><div>' + sty + '</div></div>' +
       '<div class="setrow"><span>' + esc(u.effects) + '</span><div><button type="button" class="chip" data-fx="1" aria-pressed="' + S.fx + '">' + esc(u.on) + '</button><button type="button" class="chip" data-fx="0" aria-pressed="' + !S.fx + '">' + esc(u.off) + '</button></div></div>' +
       toggle(u.drama, 'drama') + toggle(u.stream, 'stream') + toggle(u.chat, 'chat') +
-      '<div class="setrow"><button type="button" class="chip" data-act="share">🔗 ' + esc(u.share) + '</button><button type="button" class="chip" data-act="scorm">📦 ' + esc(u.scormExport) + '</button><a href="#/" class="chip">' + esc(u.quit) + '</a></div>', function (e) {
+      '<div class="setrow"><button type="button" class="chip" data-act="share">🔗 ' + esc(u.share) + '</button><button type="button" class="chip" data-act="scorm">📦 ' + esc(u.scormExport) + '</button><a class="chip" href="teacher.html?lang=' + LANG + '">🎓 ' + esc(u.teacherLink) + '</a><a href="#/" class="chip">' + esc(u.quit) + '</a></div>', function (e) {
       var b = e.target.closest('button,a'); if (!b || b.dataset.act === 'share' || b.dataset.act === 'scorm' || b.dataset.lang) return;
       if (b.dataset.stylePick) S.style = b.dataset.stylePick;
       if (b.dataset.fx) S.fx = b.dataset.fx === '1';

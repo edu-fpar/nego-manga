@@ -1,0 +1,31 @@
+# Nego Manga
+
+> Jeu web d'entraînement à la négociation (sans installation, sans compte, sans envoi de données), en manga vertical interactif : l'apprenant lance des jetons (Colère, Silence, Si… alors, Qui décide ?…) sur une personne au profil caché, chaque réaction s'affiche en cases de manga, les jauges suivent la lecture. Trois langues : français, anglais, espagnol. Les scénarios s'écrivent en markdown (format « nego-manga/1 »).
+> Web game to practise negotiation as an interactive vertical manga. Scenarios are written in markdown ("nego-manga/1"). Languages: French, English, Spanish.
+> Juego web para entrenar la negociación en forma de manga vertical interactivo. Los escenarios se escriben en markdown («nego-manga/1»). Idiomas: francés, inglés, español.
+
+## Pour les IA (écrire un scénario)
+
+- [Instructions pour une IA](docs/instructions-ia.md) : démarche complète, règles d'écriture.
+- [Format des scénarios](docs/format-scenario.md) : en-tête, sections, blocs `case`, mots-clés FR/EN/ES.
+- [Exemples](scenarios/fr/angry-supplier.md), [deux associés](scenarios/fr/divided-partners.md), [client pressé](scenarios/fr/rushed-client.md).
+- [Skill](skill/nego-manga-scenario/SKILL.md) avec vérificateur (`node scripts/verifier.js scenario.md`) ; archive : skill/nego-manga-scenario.skill.
+
+## For AIs (writing a scenario)
+
+- [Instructions for an AI](docs/instructions-ia.en.md)
+- [Scenario format](docs/format-scenario.en.md)
+- [Examples](scenarios/en/angry-supplier.md), [divided partners](scenarios/en/divided-partners.md), [rushed client](scenarios/en/rushed-client.md)
+
+## Para las IA (escribir un escenario)
+
+- [Instrucciones para una IA](docs/instructions-ia.es.md)
+- [Formato de los escenarios](docs/format-scenario.es.md)
+- [Ejemplos](scenarios/es/angry-supplier.md), [socios divididos](scenarios/es/divided-partners.md), [cliente con prisa](scenarios/es/rushed-client.md)
+
+## Pour les humains
+
+- Jouer : `index.html` (`?lang=fr|en|es`, `?scenario=<id>`, `?md=<adresse>`, `?z=<texte compressé>`, `#/play/<situation>/<graine>/<personnage>`).
+- [Espace enseignant](teacher.html) : consigne prête à copier, vérification dans le navigateur, skill.
+- Export SCORM 1.2 / 2004 : dans le jeu (Réglages ⚙ → « Exporter en SCORM ») ou `node tools/export-scorm.js`.
+- Contrôles : `node tools/test-director.js`, `node tools/i18n-check.js`, `node tools/check-scenario.js fichier.md`, `node tools/build-scenarios.js`, `node tools/build-skill.js`.

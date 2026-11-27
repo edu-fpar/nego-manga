@@ -279,3 +279,6 @@ html.stream.no-chat .chat { display: none; }
 
 /* paquet SCORM : pas de partage, pas d'export, pas de sortie vers l'accueil */
 html.embed [data-act="share"], html.embed [data-act="scorm"], html.embed a[href="#/"], html.embed .back { display: none !important; }
+
+.home-teacher { position: relative; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--caption-ink); background: var(--caption-bg); padding: 4px 10px; border: 2px solid var(--ink); text-decoration: none; }
+html.embed a[href^="teacher.html"] { display: none !important; }
