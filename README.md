@@ -23,7 +23,7 @@ Le jeu est **gratuit**, sans compte, sans installation et sans envoi de données
 - **IA** : une consigne prête à copier, une **skill** avec vérificateur, `llms.txt`. Une IA peut convertir un cas ou une situation au format du jeu. → [espace enseignant](teacher.html)
 - **Lab** : créer des recettes de cases, des personnages, des styles et des situations, avec un aperçu en direct. → [lab](lab.html)
 
-Pour lancer le jeu, ouvrez `index.html` servi par un serveur web : UwAmp (`http://localhost/edu-fpar/nego-trainer/`) ou `python -m http.server` à la racine. À la première visite, l'intro animée s'ouvre une fois ; le bouton « 🎬 Revoir l'intro » la relance (accueil et ⚙️). Elle ne s'ouvre ni sur un lien direct ni dans un paquet SCORM ; `?intro=0` la désactive.
+Pour lancer le jeu, ouvrez `index.html` servi par un serveur web : UwAmp (`http://localhost/edu-fpar/nego-manga/`) ou `python -m http.server` à la racine. À la première visite, l'intro animée s'ouvre une fois ; le bouton « 🎬 Revoir l'intro » la relance (accueil et ⚙️). Elle ne s'ouvre ni sur un lien direct ni dans un paquet SCORM ; `?intro=0` la désactive.
 
 ## Comment jouer
 

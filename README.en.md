@@ -23,7 +23,7 @@ The game is **free**, with no account, no installation and no data sent anywhere
 - **AI**: a ready-to-copy prompt, a **skill** with a checker, `llms.txt`. An AI can convert a case or a situation into the game's format. → [teacher space](teacher.html)
 - **Lab**: create panel recipes, characters, styles and situations, with a live preview. → [lab](lab.html)
 
-To run the game, open `index.html` served by a web server: UwAmp (`http://localhost/edu-fpar/nego-trainer/`) or `python -m http.server` at the root. On the first visit, the animated intro opens once; the “🎬 Watch the intro” button plays it again (home screen and ⚙️). It never opens on a direct link or in a SCORM package; `?intro=0` turns it off.
+To run the game, open `index.html` served by a web server: UwAmp (`http://localhost/edu-fpar/nego-manga/`) or `python -m http.server` at the root. On the first visit, the animated intro opens once; the “🎬 Watch the intro” button plays it again (home screen and ⚙️). It never opens on a direct link or in a SCORM package; `?intro=0` turns it off.
 
 ## How to play
 
