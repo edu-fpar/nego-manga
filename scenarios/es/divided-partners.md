@@ -14,13 +14,19 @@ concepts: C, D, E
 ## Apertura
 
 ```case
-amplio oficina neutral
-narracion: "Martes, 14:00. Agencia Horizonte, sala del fondo."
+objeto cuaderno banda
+narracion: "Usted quiere comprar la agencia Horizonte."
+```
+
+```case
+duo oficina neutral expr2:desconfianza who2:grupo
+narracion: "Enfrente: los dos socios. Hacen falta las dos firmas."
 ```
 
 ```case
 duo trama neutral expr2:desconfianza who2:grupo
-burbuja: "Aún… no tenemos del todo la misma postura."
+narracion: "Su objetivo: un precio, y una sola voz enfrente."
+burbuja: "Nosotros… todavía no tenemos del todo la misma postura."
 ```
 
 ## Reacciones

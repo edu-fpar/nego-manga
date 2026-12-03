@@ -259,6 +259,7 @@ html.stream.no-chat .chat { display: none; }
 .card.scen small { font-size: 12px; opacity: .85; }
 .sc-active { background: var(--ui-bg); border: 3px solid var(--accent); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
 .sc-active p { margin: 4px 0 8px; font-size: 13px; }
+.sc-leave { margin: 8px 0 4px; }
 .sc-errors { background: #fff0f0; color: #600; border: 2px solid #e10600; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; font-size: 13px; }
 .sc-errors ul { margin: 4px 0 0; padding-left: 18px; }
 .openfile { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
@@ -286,3 +287,5 @@ html.embed a[href^="teacher.html"], html.embed a[href^="lab.html"], html.embed [
 .home-intro { margin-top: 8px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
 .intro-overlay { position: fixed; inset: 0; z-index: 10000; background: #16131f; }
 .intro-overlay iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* petits téléphones : la barre garde ses trois boutons (profil, réglages, quitter) */
+@media (max-width: 420px) { .hud { gap: 4px; padding: 0 6px; } .h-btn { width: 34px; height: 36px; font-size: 16px; } }

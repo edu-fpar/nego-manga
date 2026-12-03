@@ -10,7 +10,7 @@ concepts: H, C, E
 
 # El cliente con prisa
 
-> Un cliente tiene un tren en veinte minutos, exige un descuento inmediato y amenaza con firmar en otra parte. ¿Pero de verdad tiene otra opción? El tiempo juega contra usted… o a su favor.
+> Usted vende un software. Su cliente tiene un tren en veinte minutos, exige un 10 % de descuento y amenaza con firmar en otra parte. El tiempo juega contra usted… o a su favor.
 
 ## Apertura
 
@@ -20,7 +20,13 @@ narracion: "Estación de Atocha, 17:40. El tren sale a las 18:00."
 ```
 
 ```case
+duo oficina frio who2:jugador
+narracion: "Usted vende el software. Este cliente: el 20 % de su facturación."
+```
+
+```case
 medio oficina frio
+narracion: "Su objetivo: firmar esta noche sin malvender."
 burbuja: "Tengo veinte minutos. Un diez por ciento menos, o firmo en otra parte."
 ```
 

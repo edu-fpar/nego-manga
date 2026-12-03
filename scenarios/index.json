@@ -6,7 +6,7 @@
    "lang": "en",
    "file": "scenarios/en/angry-supplier.md",
    "title": "The Angry Supplier",
-   "description": "Late delivery, rising prices: your supplier arrives already angry. Calm things down, find out who decides, then trade rather than give in.",
+   "description": "Your flour mill wants +15% and blames your payment terms. Calm things down, find out who decides, trade rather than give in.",
    "situation": "angry"
   },
   {
@@ -22,7 +22,7 @@
    "lang": "en",
    "file": "scenarios/en/rushed-client.md",
    "title": "The Rushed Client",
-   "description": "A client has a train in twenty minutes, demands an immediate discount and threatens to sign elsewhere. But do they really have another option? Time is against you… or on your side.",
+   "description": "You sell software. Your client has a train in twenty minutes, demands 10% off and threatens to sign elsewhere. Time is against you… or on your side.",
    "situation": "rush"
   },
   {
@@ -30,7 +30,7 @@
    "lang": "es",
    "file": "scenarios/es/angry-supplier.md",
    "title": "Un proveedor de mal humor",
-   "description": "Entrega con retraso, precios al alza: su proveedor llega ya de mal humor. Calme los ánimos, averigüe quién decide y luego intercambie en lugar de ceder.",
+   "description": "Su harinera quiere un +15 % y le reprocha sus plazos de pago. Calme los ánimos, averigüe quién decide e intercambie en lugar de ceder.",
    "situation": "angry"
   },
   {
@@ -46,7 +46,7 @@
    "lang": "es",
    "file": "scenarios/es/rushed-client.md",
    "title": "El cliente con prisa",
-   "description": "Un cliente tiene un tren en veinte minutos, exige un descuento inmediato y amenaza con firmar en otra parte. ¿Pero de verdad tiene otra opción? El tiempo juega contra usted… o a su favor.",
+   "description": "Usted vende un software. Su cliente tiene un tren en veinte minutos, exige un 10 % de descuento y amenaza con firmar en otra parte. El tiempo juega contra usted… o a su favor.",
    "situation": "rush"
   },
   {
@@ -54,7 +54,7 @@
    "lang": "fr",
    "file": "scenarios/fr/angry-supplier.md",
    "title": "Le fournisseur en colère",
-   "description": "Livraison en retard, prix en hausse : votre fournisseur arrive déjà énervé. Calmez le jeu, découvrez qui décide, puis échangez plutôt que de céder.",
+   "description": "Votre meunerie veut augmenter la farine de 15 % et vous reproche vos délais de paiement. Calmez le jeu, trouvez qui décide, échangez au lieu de céder.",
    "situation": "angry"
   },
   {
@@ -70,7 +70,7 @@
    "lang": "fr",
    "file": "scenarios/fr/rushed-client.md",
    "title": "Le client pressé",
-   "description": "Un client a un train dans vingt minutes, exige une remise immédiate et menace de signer ailleurs. Mais a-t-il vraiment une autre solution ? Le temps joue contre vous… ou pour vous.",
+   "description": "Vous vendez un logiciel. Votre client a un train dans vingt minutes, exige 10 % de remise et menace de signer ailleurs. Le temps joue contre vous… ou pour vous.",
    "situation": "rush"
   }
  ]

@@ -118,7 +118,8 @@
     var o = ctx.manga.openings[g.situation] || ctx.manga.openings.angry;
     var r = rng(ctx.seed * 13 + 1);
     if (o.panels && o.panels.length) {   // ouverture écrite par un scénario (cases explicites)
-      var ps = o.panels.map(function (p, i) { return build(ctx, p, r, { kind: 'opening', id: 'o-' + i, line: p.text }); });
+      var POS = ['tl', 'br', 'tr', 'bl'];
+      var ps = o.panels.map(function (p, i) { var s = build(ctx, p, r, { kind: 'opening', id: 'o-' + i, line: p.text }); s.capPos = POS[i % 4]; return s; });
       ps.push(table(ctx, g));
       var cap = o.panels.filter(function (p) { return p.caption; })[0];
       return { panels: ps, aria: fill(ctx.manga.ui.aria, { badge: cap ? cap.caption : '', emotion: g.emotion, patience: g.patience, theirs: g.theirs, mine: g.mine }) };
@@ -143,7 +144,7 @@
     if (entry.move !== 'wait') {
       var mv = find(ctx.game.moves, entry.move), md = ctx.manga.moves[entry.move] || {};
       var reg = find(ctx.game.registers, mv.register) || {};
-      var act = build(ctx, { shot: 'moyen', expr: tableExpr(emoBefore), bg: 'vitesse', shape: 'biseau-bas', say: md.say || 'bubble' }, r,
+      var act = build(ctx, { shot: 'duo', who2: 'player', expr: tableExpr(emoBefore), bg: 'vitesse', shape: 'biseau-bas', say: md.say || 'bubble' }, r,
         { kind: 'action', id: id + '-action', line: pick(r, md.lines) });
       act.side = 'r';
       act.sfx = { text: md.sfx || ctx.manga.action.sfx, at: AT.sfx };

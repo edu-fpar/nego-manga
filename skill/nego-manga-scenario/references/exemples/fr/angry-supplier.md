@@ -9,18 +9,25 @@ concepts: F, C, E
 
 # Le fournisseur en colère
 
-> Livraison en retard, prix en hausse : votre fournisseur arrive déjà énervé. Calmez le jeu, découvrez qui décide, puis échangez plutôt que de céder.
+> Votre meunerie veut augmenter la farine de 15 % et vous reproche vos délais de paiement. Calmez le jeu, trouvez qui décide, échangez au lieu de céder.
 
 ## Ouverture
 
 ```case
-large bureau neutre biseau-bas
-récit: "Lundi, 8 h 30. Salle Atlas. Le camion n'est toujours pas arrivé."
+objet carnet bande
+récit: "Vous achetez la farine de douze boulangeries."
+```
+
+```case
+duo bureau froid who2:joueur
+récit: "En face : la meunerie qui vous livre depuis dix ans."
+bulle: "Nous passons à +15 % le mois prochain."
 ```
 
 ```case
 gros vitesse colère
-hurlée: "Vous avez vu vos conditions de paiement ?!"
+récit: "Votre but : moins de 5 %."
+hurlée: "Et vous payez à 90 jours ! C'est normal ?!"
 ```
 
 ## Réactions
@@ -35,11 +42,11 @@ objet téléphone éclat sfx:DRRING
 ```
 ```case
 moyen bureau inquiet
-bulle: "Je dois appeler Mme Leroy, notre directrice des achats."
+bulle: "Je dois appeler ma directrice commerciale."
 ```
 
 ### relief
-- Merci. Ces retards me coûtent aussi très cher.
+- Merci. Vos délais de paiement me coûtent cher.
 
 ## Coach
 

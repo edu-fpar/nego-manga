@@ -10,7 +10,7 @@ concepts: H, C, E
 
 # Le client pressé
 
-> Un client a un train dans vingt minutes, exige une remise immédiate et menace de signer ailleurs. Mais a-t-il vraiment une autre solution ? Le temps joue contre vous… ou pour vous.
+> Vous vendez un logiciel. Votre client a un train dans vingt minutes, exige 10 % de remise et menace de signer ailleurs. Le temps joue contre vous… ou pour vous.
 
 ## Ouverture
 
@@ -20,7 +20,13 @@ récit: "Gare de Lyon, 17 h 40. Le train part à 18 h."
 ```
 
 ```case
+duo bureau froid who2:joueur
+récit: "Vous vendez le logiciel. Ce client : 20 % de votre chiffre."
+```
+
+```case
 moyen bureau froid
+récit: "Votre but : signer ce soir, sans brader."
 bulle: "J'ai vingt minutes. Moins dix pour cent, sinon je signe ailleurs."
 ```
 

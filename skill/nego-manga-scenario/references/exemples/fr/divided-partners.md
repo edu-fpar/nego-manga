@@ -14,12 +14,18 @@ concepts: C, D, E
 ## Ouverture
 
 ```case
-large bureau neutre
-récit: "Mardi, 14 h. Agence Horizon, salle du fond."
+objet carnet bande
+récit: "Vous voulez racheter l'agence Horizon."
+```
+
+```case
+duo bureau neutre expr2:méfiant who2:groupe
+récit: "En face : les deux associés. Il faut les deux signatures."
 ```
 
 ```case
 duo trame neutre expr2:méfiant who2:groupe
+récit: "Votre but : un prix, et une seule voix en face."
 bulle: "Nous… n'avons pas encore tout à fait la même position."
 ```
 

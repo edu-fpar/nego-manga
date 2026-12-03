@@ -83,35 +83,35 @@
  "registers": [
   {
    "id": "emotion",
-   "label": "Émotion",
+   "label": "Émotions",
    "icon": "drama",
    "side": "left",
    "color": "#e8590c"
   },
   {
    "id": "power",
-   "label": "Pouvoir",
+   "label": "Pression",
    "icon": "zap",
    "side": "left",
    "color": "#7048e8"
   },
   {
    "id": "ask",
-   "label": "Demande",
+   "label": "Demandes",
    "icon": "megaphone",
    "side": "right",
    "color": "#1c7ed6"
   },
   {
    "id": "frame",
-   "label": "Cadre",
+   "label": "Méthode",
    "icon": "frame",
    "side": "right",
    "color": "#0ca678"
   },
   {
    "id": "offer",
-   "label": "Offre",
+   "label": "Offres",
    "icon": "gift",
    "side": "right",
    "color": "#d6336c"
@@ -317,7 +317,7 @@
    "id": "batna",
    "register": "power",
    "emoji": "📞",
-   "label": "Alternative",
+   "label": "Plan B",
    "always": {
     "power": 2
    },
@@ -359,7 +359,7 @@
    "id": "deadline",
    "register": "power",
    "emoji": "⏰",
-   "label": "Délai",
+   "label": "Échéance",
    "always": {
     "patience": -2
    },
@@ -507,7 +507,7 @@
    "id": "anchor",
    "register": "ask",
    "emoji": "📈",
-   "label": "Viser haut",
+   "label": "Ancrer",
    "always": {
     "mine": 1,
     "power": 1
@@ -652,7 +652,7 @@
    "id": "lower",
    "register": "offer",
    "emoji": "📉",
-   "label": "Baisser",
+   "label": "Concéder",
    "always": {
     "mine": -2,
     "power": -1
@@ -843,7 +843,7 @@
   },
   "callBoss": {
    "emoji": "📲",
-   "label": "Appelle le décideur"
+   "label": "Appelle le décideur / la décideuse"
   },
   "nod": {
    "emoji": "👌",
@@ -911,7 +911,7 @@
   },
   "veto": {
    "emoji": "👑",
-   "label": "Veto du décideur"
+   "label": "Veto du décideur / de la décideuse"
   },
   "deal": {
    "emoji": "🤝",

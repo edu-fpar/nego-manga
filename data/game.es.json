@@ -83,35 +83,35 @@
  "registers": [
   {
    "id": "emotion",
-   "label": "Emoción",
+   "label": "Emociones",
    "icon": "drama",
    "side": "left",
    "color": "#e8590c"
   },
   {
    "id": "power",
-   "label": "Poder",
+   "label": "Presión",
    "icon": "zap",
    "side": "left",
    "color": "#7048e8"
   },
   {
    "id": "ask",
-   "label": "Petición",
+   "label": "Peticiones",
    "icon": "megaphone",
    "side": "right",
    "color": "#1c7ed6"
   },
   {
    "id": "frame",
-   "label": "Marco",
+   "label": "Método",
    "icon": "frame",
    "side": "right",
    "color": "#0ca678"
   },
   {
    "id": "offer",
-   "label": "Oferta",
+   "label": "Ofertas",
    "icon": "gift",
    "side": "right",
    "color": "#d6336c"
@@ -317,7 +317,7 @@
    "id": "batna",
    "register": "power",
    "emoji": "📞",
-   "label": "Alternativa",
+   "label": "Plan B",
    "always": {
     "power": 2
    },
@@ -507,7 +507,7 @@
    "id": "anchor",
    "register": "ask",
    "emoji": "📈",
-   "label": "Apuntar alto",
+   "label": "Anclar",
    "always": {
     "mine": 1,
     "power": 1
@@ -652,7 +652,7 @@
    "id": "lower",
    "register": "offer",
    "emoji": "📉",
-   "label": "Bajar",
+   "label": "Ceder",
    "always": {
     "mine": -2,
     "power": -1

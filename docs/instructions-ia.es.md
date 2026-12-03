@@ -1,6 +1,6 @@
 # Instrucciones para una IA: escribir un escenario de Nego Manga
 
-Vas a escribir un **escenario de negociación** para Nego Manga, un manga vertical interactivo: quien aprende lanza fichas (Enfado, Calma, Empatía, Silencio, Humor, Alternativa, Plazo, Ultimátum, Pedir, Apuntar alto, Pregunta, ¿Quién decide?, Portavoz, Orden del día, Pausa, Bajar, Si… entonces, Otro tema, Regalo) a una persona con un **perfil oculto** (resistencia al estrés, posición de fuerza, poder de decisión, de 1 a 5). Las reglas del juego deciden la reacción; tú escribes la **puesta en escena** y los **textos**.
+Vas a escribir un **escenario de negociación** para Nego Manga, un manga vertical interactivo: quien aprende lanza fichas (Enfado, Calma, Empatía, Silencio, Humor, Plan B, Plazo, Ultimátum, Pedir, Anclar, Pregunta, ¿Quién decide?, Portavoz, Orden del día, Pausa, Ceder, Si… entonces, Otro tema, Regalo) a una persona con un **perfil oculto** (resistencia al estrés, posición de fuerza, poder de decisión, de 1 a 5). Las reglas del juego deciden la reacción; tú escribes la **puesta en escena** y los **textos**.
 
 El formato completo está en [format-scenario.es.md](format-scenario.es.md); hay tres ejemplos válidos en [scenarios/es/](../scenarios/es/). Léelos antes de escribir.
 

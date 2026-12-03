@@ -65,12 +65,15 @@
     var u = M.ui;
     if (!SC && pick.sit === 'scenario') pick.sit = 'angry';
     var libHtml = '<h2>' + esc(u.scenarios) + '</h2><p class="help">' + esc(u.scenariosHelp) + '</p>';
-    if (SC) libHtml += '<div class="sc-active"><b>📖 ' + esc(SC.sc.title) + '</b>' + (SC.sc.description ? '<p>' + esc(SC.sc.description) + '</p>' : '') +
+    var inLib = !!(SC && SC.id && LIB.some(function (x) { return x.id === SC.id && x.lang === LANG; }));
+    if (SC && !inLib) libHtml += '<div class="sc-active"><b>📖 ' + esc(SC.sc.title) + '</b>' + (SC.sc.description ? '<p>' + esc(SC.sc.description) + '</p>' : '') +
       '<button type="button" class="chip" data-act="leave">✕ ' + esc(u.leaveScenario) + '</button></div>';
     if (scenarioErrors) libHtml += '<div class="sc-errors"><b>' + esc(u.scenarioErrors) + '</b><ul>' + scenarioErrors.slice(0, 8).map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
     libHtml += '<div class="grid lib">' + LIB.filter(function (x) { return x.lang === LANG; }).map(function (x) {
-      return '<a class="card scen" href="?scenario=' + encodeURIComponent(x.id) + '&lang=' + LANG + '#/choose/scenario" aria-current="' + !!(SC && SC.id === x.id) + '"><b>' + esc(x.title) + '</b><small>' + esc(x.description) + '</small></a>';
+      var cur = !!(SC && SC.id === x.id);
+      return '<a class="card scen" href="?scenario=' + encodeURIComponent(x.id) + '&lang=' + LANG + '#/choose/scenario" aria-current="' + cur + '"><b>' + (cur ? '✓ ' : '') + esc(x.title) + '</b><small>' + esc(x.description) + '</small></a>';
     }).join('') + '</div>' +
+      (inLib ? '<div class="sc-leave"><button type="button" class="chip" data-act="leave">✕ ' + esc(u.leaveScenario) + '</button></div>' : '') +
       '<div class="openfile"><label class="chip">📂 ' + esc(u.openFile) + '<input type="file" accept=".md,.markdown,.txt,text/markdown" hidden id="mdfile"></label><small>' + esc(u.dropHint) + '</small><button type="button" class="chip" data-act="share">🔗 ' + esc(u.share) + '</button><button type="button" class="chip" data-act="scorm">📦 SCORM</button></div>';
     var sits = G.situations.map(function (s) {
       return '<button type="button" class="card sit" data-sit="' + s.id + '" aria-pressed="' + (pick.sit === s.id) + '"><span class="emo">' + s.emoji + '</span>' + esc(s.label) + '</button>';
@@ -452,7 +455,7 @@
       start(h[1], (+h[2] >>> 0) || 1, who, res && res.moves);
       if (res && res.guess) game.guess = res.guess;
     } else if (h[0] === 'choose') choose(h[1]);
-    else if (SC || EMB) choose(SC ? 'scenario' : pick.sit);
+    else if (EMB) choose(SC ? 'scenario' : pick.sit);   // paquet SCORM : pas d'accueil
     else home();
   }
 
@@ -477,7 +480,7 @@
       }
     }, onFrame: onFrame });
     root.Stream.init({ game: G, manga: M, settings: function () { return S; } });
-    root.Hud.init({ game: G, manga: M, hud: $('#hud'), hand: $('#hand'), onlaunch: launch, onwait: wait, onmore: more, onprofile: profile, onsettings: settings });
+    root.Hud.init({ game: G, manga: M, hud: $('#hud'), hand: $('#hand'), onlaunch: launch, onwait: wait, onmore: more, onprofile: profile, onsettings: settings, onquit: function () { location.hash = '#/'; } });
     applySettings();
     if (root.matchMedia) root.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', applySettings);
     root.addEventListener('hashchange', route);

@@ -14,12 +14,18 @@ concepts: C, D, E
 ## Opening
 
 ```case
-wide office neutral
-caption: "Tuesday, 2 p.m. Horizon Agency, back room."
+object notebook strip
+caption: "You want to buy the Horizon agency."
+```
+
+```case
+duo office neutral expr2:suspicious who2:group
+caption: "Across the table: the two partners. Both must sign."
 ```
 
 ```case
 duo tone neutral expr2:suspicious who2:group
+caption: "Your goal: one price, and one voice across the table."
 bubble: "We… don't quite share the same position yet."
 ```
 

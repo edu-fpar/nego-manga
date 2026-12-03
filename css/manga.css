@@ -99,7 +99,7 @@
 .no-fx .flash { display: none; }
 /* jeton qui frappe la case d'action */
 .token {
-  position: absolute; left: 9%; top: 30%; width: 64px; height: 84px; border-radius: 10px; z-index: 3;
+  position: absolute; left: 30%; top: 54%; width: 64px; height: 84px; border-radius: 10px; z-index: 3;
   background: var(--reg, #e8590c); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--ink), 4px 6px 0 var(--ink);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   font: 800 11px/1.1 system-ui, "Segoe UI", sans-serif; color: #fff; text-align: center; rotate: -14deg;
@@ -171,6 +171,9 @@
   background: var(--caption-bg); color: var(--caption-ink); font: 700 12px/1.25 system-ui, "Segoe UI", sans-serif;
   font-variant: small-caps; letter-spacing: .6px; padding: 6px 10px; border: 2px solid var(--ink); max-width: var(--mw, 70%);
 }
+.caption.cap-tr { left: auto; right: 10px; }
+.caption.cap-br { left: auto; top: auto; right: 10px; bottom: 16px; }
+.caption.cap-bl { top: auto; bottom: 16px; }
 .caption.center { left: 50%; transform: translateX(-50%); }
 .sfx {
   font: 400 var(--fs, 56px)/0.9 var(--font-sfx); color: var(--sfx-fill); -webkit-text-stroke: 3px var(--sfx-stroke); paint-order: stroke fill;

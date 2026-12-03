@@ -10,7 +10,7 @@ concepts: H, C, E
 
 # The Rushed Client
 
-> A client has a train in twenty minutes, demands an immediate discount and threatens to sign elsewhere. But do they really have another option? Time is against you… or on your side.
+> You sell software. Your client has a train in twenty minutes, demands 10% off and threatens to sign elsewhere. Time is against you… or on your side.
 
 ## Opening
 
@@ -20,7 +20,13 @@ caption: "Central Station, 5:40 p.m. The train leaves at 6:00."
 ```
 
 ```case
+duo office cold who2:player
+caption: "You sell the software. This client: 20% of your revenue."
+```
+
+```case
 medium office cold
+caption: "Your goal: sign tonight, without slashing the price."
 bubble: "I have twenty minutes. Ten percent off, or I sign elsewhere."
 ```
 

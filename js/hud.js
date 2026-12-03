@@ -21,7 +21,8 @@
       '<div class="h-cell" title="' + esc(u.hudPower) + '"><span aria-hidden="true">💪</span><b class="num" data-k="power">0</b></div>' +
       '<div class="h-gap" title="' + esc(u.hudGap) + '"><div class="rail"><span class="zone"></span><i class="theirs" title="' + esc(u.hudTheirs) + '"></i><i class="mine" title="' + esc(u.hudMine) + '"></i></div><b class="num" data-k="gap">0</b></div>' +
       '<button type="button" class="h-btn" data-act="profile" aria-label="' + esc(u.hudProfile) + '" title="' + esc(u.hudProfile) + '">🕵️</button>' +
-      '<button type="button" class="h-btn" data-act="settings" aria-label="' + esc(u.settings) + '" title="' + esc(u.settings) + '">⚙️</button>';
+      '<button type="button" class="h-btn" data-act="settings" aria-label="' + esc(u.settings) + '" title="' + esc(u.settings) + '">⚙️</button>' +
+      '<button type="button" class="h-btn" data-act="quit" aria-label="' + esc(u.quit) + '" title="' + esc(u.quit) + '">✕</button>';
     hudEl.onclick = function (e) { var b = e.target.closest('[data-act]'); if (b && o['on' + b.dataset.act]) o['on' + b.dataset.act](); };
   }
 

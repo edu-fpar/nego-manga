@@ -9,18 +9,25 @@ concepts: F, C, E
 
 # Un proveedor de mal humor
 
-> Entrega con retraso, precios al alza: su proveedor llega ya de mal humor. Calme los ánimos, averigüe quién decide y luego intercambie en lugar de ceder.
+> Su harinera quiere un +15 % y le reprocha sus plazos de pago. Calme los ánimos, averigüe quién decide e intercambie en lugar de ceder.
 
 ## Apertura
 
 ```case
-amplio oficina neutral bisel
-narracion: "Lunes, 8:30. Sala Atlas. El camión sigue sin llegar."
+objeto cuaderno banda
+narracion: "Usted compra la harina de doce panaderías."
+```
+
+```case
+duo oficina frio who2:jugador
+narracion: "Enfrente: la harinera que le abastece desde hace diez años."
+burbuja: "Subimos un 15 % el mes que viene."
 ```
 
 ```case
 cerca velocidad enfado
-grito: "¡¿Ha visto sus condiciones de pago?!"
+narracion: "Su objetivo: menos del 5 %."
+grito: "¡¿Y usted paga a 90 días?! ¿Le parece normal?"
 ```
 
 ## Reacciones
@@ -35,11 +42,11 @@ objeto telefono estallido sfx:RIIING
 ```
 ```case
 medio oficina preocupado
-burbuja: "Tengo que llamar a la Sra. Leroy, nuestra directora de compras."
+burbuja: "Tengo que llamar a nuestra directora comercial."
 ```
 
 ### relief
-- Gracias. Estos retrasos también me cuestan muy caro.
+- Gracias. Sus plazos de pago me cuestan caro.
 
 ## Coach
 

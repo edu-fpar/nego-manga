@@ -40,13 +40,15 @@
   function textBlock(t, s, i, ctx) {
     var r = s.side !== 'l', y, x, style = '', cls = t.type, inner = esc(t.text);
     var mw = s.long ? 'calc(100% - 24px)' : s.shot === 'gros' ? '48%' : '58%';
-    if (t.type === 'caption') return '<div class="caption' + anim(t.at) + '" style="--x:10px;--y:10px">' + inner + '</div>';
+    if (t.type === 'caption') return '<div class="caption cap-' + (s.capPos || 'tl') + anim(t.at) + '" style="--x:10px;--y:10px">' + inner + '</div>';
     if (s.fromPlayer) {
-      return '<div class="bubble from-edge tail-up player' + anim(t.at) + '" style="--x:12px;--y:calc(100% - 64px);--mw:70%">' + inner + '</div>';
+      // réplique du joueur : au-dessus de sa silhouette de dos (à gauche), la pointe descend vers lui
+      return '<div class="bubble player' + anim(t.at) + '" style="--x:10px;--y:10px;--mw:52%;--tail:18%">' + inner + '</div>';
     }
     x = r ? '12px' : (s.shot === 'gros' ? '52%' : '42%');
     if (!r && s.shot === 'gros') mw = '45%';
-    y = s.sfx ? '44%' : s.texts.some(function (k) { return k.type === 'caption'; }) ? '30%' : '18%';
+    var capTop = s.texts.some(function (k) { return k.type === 'caption'; }) && !/^b/.test(s.capPos || 'tl');
+    y = s.sfx ? '44%' : capTop ? '30%' : '18%';
     if (s.shot === 'yeux' || s.height < 160) y = '20%';
     if (t.type === 'shout') {
       return '<div class="shout outline' + anim(t.at) + '" style="--x:' + (r ? '0px' : '38%') + ';--y:' + y + ';--spiky:' + B.spiky(s.bgSeed % 97 + i) + '"><div>' + inner + '</div></div>';
@@ -110,7 +112,7 @@
       if (s.token) { big = false; r = true; }
       var len = s.sfx.text.length, capt = (s.texts || []).some(function (k) { return k.type === 'caption'; });
       var fs = big ? (len > 6 ? 38 : 52) : (len > 7 ? 40 : 56);
-      texts += '<div class="sfx' + anim(s.sfx.at) + '" style="--x:' + (big ? '58%' : s.token ? '30%' : r ? '10px' : '52%') + ';--y:' + (big ? '30%' : capt ? '38%' : '12%') + ';--fs:' + fs + 'px;--rot:' + (r ? '-12deg' : '9deg') + (s.shape === 'pleine-page' ? ';--fs:96px;--x:18%;--y:38%' : '') + '">' + esc(s.sfx.text) + '</div>';
+      texts += '<div class="sfx' + anim(s.sfx.at) + '" style="--x:' + (big ? '58%' : s.token ? '56%' : r ? '10px' : '52%') + ';--y:' + (big ? '30%' : s.token ? '6%' : capt ? '38%' : '12%') + ';--fs:' + fs + 'px;--rot:' + (r ? '-12deg' : '9deg') + (s.shape === 'pleine-page' ? ';--fs:96px;--x:18%;--y:38%' : '') + '">' + esc(s.sfx.text) + '</div>';
     }
     (s.texts || []).forEach(function (t, i) { texts += textBlock(t, s, i, ctx); });
 

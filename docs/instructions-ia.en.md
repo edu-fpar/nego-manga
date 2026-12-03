@@ -1,6 +1,6 @@
 # Instructions for an AI: writing a Nego Manga scenario
 
-You will write a **negotiation scenario** for Nego Manga, an interactive vertical manga: the learner throws tokens (Anger, Calm, Empathy, Silence, Humour, BATNA, Deadline, Ultimatum, Ask, Aim high, Question, Who decides?, Spokesperson, Agenda, Break, Lower, If… then, Other topic, Gift) at a person with a **hidden profile** (stress resistance, leverage, decision power, 1 to 5). The game rules decide the reaction; you write the **staging** and the **texts**.
+You will write a **negotiation scenario** for Nego Manga, an interactive vertical manga: the learner throws tokens (Anger, Calm, Empathy, Silence, Humour, Plan B, Deadline, Ultimatum, Ask, Anchor, Question, Who decides?, Spokesperson, Agenda, Break, Concede, If… then, Other topic, Gift) at a person with a **hidden profile** (stress resistance, leverage, decision power, 1 to 5). The game rules decide the reaction; you write the **staging** and the **texts**.
 
 The full format is in [format-scenario.en.md](format-scenario.en.md); three valid examples are in [scenarios/en/](../scenarios/en/). Read them before writing.
 

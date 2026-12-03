@@ -1,6 +1,6 @@
 # Instructions pour une IA : écrire un scénario Nego Manga
 
-Tu vas écrire un **scénario de négociation** pour Nego Manga, un manga vertical interactif : l'apprenant lance des jetons (Colère, Calme, Empathie, Silence, Humour, Alternative, Délai, Ultimatum, Demander, Viser haut, Question, Qui décide ?, Porte-parole, Ordre du jour, Pause, Baisser, Si… alors, Autre sujet, Cadeau) sur une personne au **profil caché** (résistance au stress, rapport de force, pouvoir de décision, de 1 à 5). Les règles du jeu décident de la réaction ; toi, tu écris la **mise en scène** et les **textes**.
+Tu vas écrire un **scénario de négociation** pour Nego Manga, un manga vertical interactif : l'apprenant lance des jetons (Colère, Calme, Empathie, Silence, Humour, Plan B, Échéance, Ultimatum, Demander, Ancrer, Question, Qui décide ?, Porte-parole, Ordre du jour, Pause, Concéder, Si… alors, Autre sujet, Cadeau) sur une personne au **profil caché** (résistance au stress, rapport de force, pouvoir de décision, de 1 à 5). Les règles du jeu décident de la réaction ; toi, tu écris la **mise en scène** et les **textes**.
 
 Le format complet est dans [format-scenario.md](format-scenario.md) ; trois exemples valides sont dans [scenarios/fr/](../scenarios/fr/). Lis-les avant d'écrire.
 
